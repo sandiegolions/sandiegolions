@@ -15,7 +15,8 @@ The one place to look for which club accounts exist, who manages them, how to up
 | Squarespace | [owner to confirm] | [owner to confirm] | Current live site and the sandiegolions.com domain |
 | Meta (Facebook + Instagram) | [to move to the club's business account] | Currently Toast | Social posts |
 | Mailchimp | [to confirm] | Currently Toast | Email campaigns |
-| Zapier | Currently Toast's account | Toast | Daily check that scheduled posts went live |
+| Zapier (club) | the club Gmail; connected to the club Claude | [board to decide] | Future automations for social, email and forms (nothing built yet) |
+| Zapier (Toast's) | Toast's account | Toast | Daily check that scheduled posts went live; moves to the club account after Australia Day |
 
 Org members on GitHub have **Write** access: they can push branches and merge pull requests, but can't change repo settings or delete repos.
 
@@ -70,6 +71,6 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 **After Australia Day (Jan 23, 2027):**
 
 - [ ] Give the club's Meta business account admin access to the Facebook page and Instagram.
-- [ ] Move Zapier, Mailchimp, the Recruitment Pool sheet and the RSVP page to club accounts.
+- [ ] Rebuild the post checker in the club Zapier account; move Mailchimp, the Recruitment Pool sheet and the RSVP page to club accounts.
 - [ ] Transfer the recruitment repo into the `sandiegolions` GitHub org.
 - [ ] Write the social media outreach plan.
