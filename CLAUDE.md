@@ -1,6 +1,8 @@
 # San Diego Lions site
 
-Static HTML site (no build step), hosted on Cloudflare and deployed automatically from `main`. Serve locally with `python3 -m http.server 8080` from the repo root.
+Static HTML site (no build step), hosted on Cloudflare and deployed automatically from `main`. For club accounts, who manages what, and what's still to do, read `HANDOFF.md`. Keep it up to date when any of that changes.
+
+Serve locally with `python3 -m http.server 8080` from the repo root.
 
 ## Rule: preview before committing
 
