@@ -1,6 +1,6 @@
 # San Diego Lions AFC website
 
-Plain HTML/CSS/JS. No build step, no framework. Hosted on Netlify, deployed from this GitHub repo.
+Plain HTML/CSS/JS. No build step, no framework. Hosted on Cloudflare (Workers), deployed automatically from the `main` branch of this repo.
 
 ## What's in here
 
@@ -11,24 +11,28 @@ Plain HTML/CSS/JS. No build step, no framework. Hosted on Netlify, deployed from
 | `board.html` | Meet the Board |
 | `life-members.html` | Life Members timeline |
 | `sponsors.html` | Sponsors |
-| `contact.html` | Contact form (Netlify Forms) |
+| `contact.html` | Contact form (to be switched from Netlify Forms to a Google Sheet + club Gmail before launch) |
 | `thanks.html` | Shown after someone submits the contact form |
 | `css/tokens.css` | Brand colors, spacing, corner radii. Change a color here and it changes everywhere |
 | `js/site.js` | Phone menu + schedule filter |
 | `images/` | Logos and club photos |
 
-## Going live (first time)
+## Hosting
 
-1. **GitHub:** create a new repository (e.g. `sandiegolions-site`). Click **Add file > Upload files** and drag in everything *inside* this folder (the html files plus the `css`, `js` and `images` folders), not the folder itself. Commit.
-2. **Netlify:** log in with GitHub > **Add new project > Import an existing project > GitHub** > pick the repo. Leave the build command **blank** and the publish directory as the root. Deploy. You'll get a test address like `something.netlify.app`.
-3. **Test** the netlify.app address on your phone and computer. Submit the contact form once to confirm it works.
-4. **Contact form emails:** in Netlify, open **Forms**. If form detection is off, enable it and redeploy. Then add an email notification for the `contact` form going to SanDiegoLionsAFC@gmail.com.
-5. **Domain:** in Netlify go to **Domain management > Add a domain** and enter `sandiegolions.com`. Netlify shows the exact DNS records (or nameservers) to set. Enter those wherever the domain is registered. HTTPS turns on automatically once DNS connects (can take a few hours).
-6. **Only after** the site loads on sandiegolions.com, cancel the Squarespace website plan. Keep the domain registration active wherever it lives.
+- **Repo:** `sandiegolions/sandiegolions` in the club's GitHub org.
+- **Host:** the club's Cloudflare account, project `sandiegolions`. Test address: https://sandiegolions.sandiegolionsafc.workers.dev
+- Every merge into `main` redeploys the site automatically in under a minute.
+
+## Before switching the domain
+
+1. Replace the two Netlify forms (`contact.html` and the homepage "Reach out" form) with the Google Sheet + Apps Script receiver, and test both on the workers.dev address.
+2. Audit the domain's DNS and email settings on Squarespace.
+3. In Cloudflare, add `sandiegolions.com` as a custom domain for the `sandiegolions` project and set the DNS records it shows.
+4. **Only after** the site loads on sandiegolions.com, cancel the Squarespace website plan. Keep the domain registration active.
 
 ## Making changes later
 
-Edit a file on GitHub (pencil icon) and commit. Netlify redeploys automatically in about a minute.
+Never change `main` directly. Either ask Claude (Code session on this repo) to make the change, or edit a file on GitHub (pencil icon) and choose **Create a new branch and start a pull request**. A board member reviews and merges the pull request, and Cloudflare redeploys within about a minute.
 
 - **Next game (homepage):** in `index.html`, search for `NEXT GAME`. Follow the comment.
 - **Schedule events:** in `schedule.html`, search for `ADD EVENTS HERE`. Copy the example block for each game or social.
