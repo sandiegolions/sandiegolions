@@ -18,12 +18,12 @@ The one place to look for which club accounts exist, who manages them, how to up
 | Zapier (club) | the club Gmail; connected to the club Claude | [board to decide] | Future automations for social, email and forms (nothing built yet) |
 | Zapier (Toast's) | Toast's account | Toast | Daily check that scheduled posts went live; moves to the club account after Australia Day |
 
-Org members on GitHub have **Write** access: they can push branches and merge pull requests, but can't change repo settings or delete repos.
+Org members on GitHub have **Write** access: they can push changes to the site, but can't change repo settings or delete repos.
 
 ## The website
 
 - **Code:** GitHub repo `sandiegolions/sandiegolions`. Plain HTML, no build step.
-- **Hosting:** Cloudflare, project `sandiegolions`. Every merge into `main` redeploys within about a minute.
+- **Hosting:** Cloudflare, project `sandiegolions`. Every push to `main` redeploys within about a minute.
 - **Test address:** https://sandiegolions.sandiegolionsafc.workers.dev
 - **Live address:** sandiegolions.com still points at the old Squarespace site until the domain switch (see "Still to do").
 
@@ -33,7 +33,7 @@ Org members on GitHub have **Write** access: they can push branches and merge pu
 2. Click the **</>** (Code) icon, start a new session and pick the repo **sandiegolions/sandiegolions**.
 3. Say what you want changed, e.g. "update the next game to Jan 10 vs Orange County".
 4. Claude sends you a private preview link. Click through it.
-5. Reply "approved" (or ask for changes). Claude puts the change on a branch, opens a pull request and merges it. The site updates within a minute.
+5. Reply "approved" (or ask for changes). Claude commits the change straight to `main`. The site updates within a minute.
 
 Nothing goes live until someone approves the preview. Claude never pushes straight to `main`.
 

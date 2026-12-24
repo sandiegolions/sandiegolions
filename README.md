@@ -21,7 +21,7 @@ Plain HTML/CSS/JS. No build step, no framework. Hosted on Cloudflare (Workers), 
 
 - **Repo:** `sandiegolions/sandiegolions` in the club's GitHub org.
 - **Host:** the club's Cloudflare account, project `sandiegolions`. Test address: https://sandiegolions.sandiegolionsafc.workers.dev
-- Every merge into `main` redeploys the site automatically in under a minute.
+- Every push to `main` redeploys the site automatically in under a minute.
 
 ## Before switching the domain
 
@@ -32,7 +32,7 @@ Plain HTML/CSS/JS. No build step, no framework. Hosted on Cloudflare (Workers), 
 
 ## Making changes later
 
-Never change `main` directly. Either ask Claude (Code session on this repo) to make the change, or edit a file on GitHub (pencil icon) and choose **Create a new branch and start a pull request**. A board member reviews and merges the pull request, and Cloudflare redeploys within about a minute.
+Either ask Claude (Code session on this repo) to make the change, or edit a file on GitHub (pencil icon) and commit it straight to `main`. Cloudflare redeploys within about a minute.
 
 - **Next game (homepage):** in `index.html`, search for `NEXT GAME`. Follow the comment.
 - **Schedule events:** in `schedule.html`, search for `ADD EVENTS HERE`. Copy the example block for each game or social.
