@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meet the Board | San Diego Lions AFC</title>
-<meta name="description" content="Meet the volunteer board that keeps the San Diego Lions running, on the field and off it.">
+<title>Australia Day | San Diego Lions</title>
+<meta name="description" content="Spend Australia Day with the San Diego Lions: potluck, cold drinks and family footy at NTC Park, Liberty Station. Sat, Jan 23, 12 – 4 PM. RSVP now.">
 <link rel="icon" type="image/png" href="images/lions-logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Meet the Board | San Diego Lions AFC">
-<meta property="og:description" content="Meet the volunteer board that keeps the San Diego Lions running, on the field and off it.">
+<meta property="og:title" content="Schedule | San Diego Lions AFC">
+<meta property="og:description" content="Training, games and social events for the San Diego Lions Australian Football Club.">
 <meta property="og:image" content="https://sandiegolions.com/images/hero-team-nationals.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +33,7 @@ header.site{position:sticky; top:0; z-index:20; background:var(--white); border-
 nav.links{display:flex; gap:28px; flex-wrap:nowrap}
 nav.links a{font-size:0.8rem; white-space:nowrap; text-transform:uppercase; letter-spacing:0.07em; font-weight:700; text-decoration:none; color:var(--ink); position:relative; padding-bottom:4px}
 nav.links a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:3px; background:var(--yellow-500); transition:right .18s ease}
-nav.links a:hover::after, nav.links a:focus-visible::after, nav.links a[aria-current="page"]::after{right:0}
+nav.links a:hover::after, nav.links a:focus-visible::after, nav.links a[]::after{right:0}
 nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3px}
 .nav-actions{display:flex; align-items:center; gap:12px}
 .menu-btn{display:none; width:44px; height:44px; align-items:center; justify-content:center; padding:0; background:transparent; color:var(--ink); border:2px solid var(--charcoal); border-radius:var(--r-btn); cursor:pointer}
@@ -52,7 +52,6 @@ nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3p
 .btn-ghost.on-dark{background:transparent; border-color:#FFFFFF; color:#FFFFFF}
 .btn-ghost.on-dark:hover{background:rgba(255,255,255,0.12)}
 .btn:focus-visible{outline:2px solid var(--yellow-500); outline-offset:2px}
-.link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600); border-bottom:3px solid var(--yellow-500); padding-bottom:3px}
 .cta-row{display:flex; gap:var(--sp-3); flex-wrap:wrap}
 
 /* Type + modules */
@@ -69,21 +68,45 @@ nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3p
 .page-hero h1{font-size:clamp(2.3rem,4.2vw,3.4rem)}
 .page-hero h1 .accent{color:var(--maroon-600)}
 .page-hero .lead{font-size:1.05rem; font-weight:500; max-width:56ch}
+.page-hero .cta-row{margin-top:var(--sp-5)}
 
-/* Photo placeholder in the white photo frame */
-.frame{background:var(--frame); padding:10px; border-radius:20px; box-shadow:0 14px 28px -14px rgba(23,17,15,0.35); border:1px solid var(--line)}
-.ph-photo{position:relative; aspect-ratio:4/5; border-radius:12px; background:var(--maroon-50); display:flex; align-items:center; justify-content:center; overflow:hidden}
-.ph-photo .initials{font-family:"Anton",sans-serif; font-size:3.4rem; color:var(--maroon-600); opacity:0.5}
-.ph-photo .ph-tag{position:absolute; left:10px; bottom:10px; font-size:0.66rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; background:var(--white); color:var(--ink-soft); padding:4px 8px; border-radius:2px}
+/* Training + location cards */
+.basics{padding-bottom:clamp(40px,5vw,64px)}
+.basics-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(420px,100%),1fr)); gap:var(--sp-4)}
+.card-label{display:block; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.14em; margin:0 0 var(--sp-3)}
+.training-card{background:var(--charcoal); color:#FFFFFF; border-radius:var(--r-module); padding:var(--sp-5) clamp(24px,4vw,44px)}
+.training-card .card-label{color:var(--yellow-500)}
+.items{display:flex; flex-wrap:wrap; gap:var(--sp-4)}
+.item{flex:1 1 150px}
+.item b{display:block; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--yellow-500); margin-bottom:var(--sp-2)}
+.item span{font-family:"Anton",sans-serif; font-size:1.2rem; text-transform:uppercase; letter-spacing:0.02em}
+.where-card{background:var(--white); border:2px solid var(--charcoal); border-radius:var(--r-module); padding:var(--sp-5) clamp(24px,4vw,44px); display:flex; flex-direction:column; gap:var(--sp-3)}
+.where-card .card-label{color:var(--maroon-600); margin-bottom:0}
+.where-card h3{font-size:clamp(1.6rem,2.6vw,2rem)}
+.where-card .btn{align-self:flex-start; margin-top:var(--sp-2)}
 
-/* Board grid */
-.board{padding-bottom:clamp(56px,6vw,88px)}
-.board-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(250px,100%),1fr)); gap:clamp(24px,3vw,40px) var(--sp-4)}
-.member{display:flex; flex-direction:column; gap:var(--sp-3)}
-.member .role{font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--maroon-600)}
-.member h3{font-size:1.4rem; margin-top:4px}
-.member p{font-size:0.95rem}
-.member-copy::before{content:""; display:block; width:40px; height:5px; background:var(--yellow-500); margin-bottom:var(--sp-3)}
+/* Upcoming list */
+.upcoming{padding-bottom:clamp(56px,6vw,88px)}
+.list-head{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--sp-4); margin-bottom:var(--sp-5)}
+.list-head h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.chips{display:flex; flex-wrap:wrap; gap:var(--sp-2)}
+.chip{min-height:44px; padding:10px 18px; font:inherit; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink); background:var(--white); border:2px solid var(--charcoal); border-radius:var(--r-btn); cursor:pointer}
+.chip:hover{background:var(--maroon-50)}
+.chip.on{background:var(--charcoal); color:#FFFFFF}
+.chip:focus-visible{outline:2px solid var(--yellow-500); outline-offset:2px}
+.events{list-style:none; margin:0; padding:0; border-top:3px solid var(--charcoal)}
+.event{display:grid; grid-template-columns:88px minmax(0,1.2fr) minmax(0,1fr); gap:var(--sp-4); align-items:center; padding-block:var(--sp-4); border-bottom:2px solid var(--line)}
+.date{background:var(--charcoal); color:#FFFFFF; border-radius:12px; text-align:center; padding:10px 6px}
+.date .mon{display:block; font-size:0.7rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--yellow-500)}
+.date .day{display:block; font-family:"Anton",sans-serif; font-size:1.9rem; line-height:1.05}
+.tag{display:inline-block; font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; padding:4px 10px; border-radius:var(--r-btn); margin-bottom:var(--sp-2)}
+.tag-training{background:var(--charcoal); color:#FFFFFF}
+.tag-game{background:var(--maroon-600); color:#FFFFFF}
+.tag-social{background:var(--yellow-500); color:var(--charcoal)}
+.ev-main h3{font-size:1.5rem}
+.ev-meta{display:flex; flex-wrap:wrap; gap:var(--sp-2) var(--sp-5)}
+.ev-meta span{font-weight:600}
+.ev-meta b{display:block; font-size:0.7rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--maroon-600); margin-bottom:2px}
 
 /* Closing CTA module */
 .cta-module{background:var(--maroon-600); color:#FFFFFF; padding-block:clamp(40px,5vw,64px)}
@@ -118,9 +141,14 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
   .brand img{height:36px}
   .brand-word{font-size:1.05rem}
   .module{--r-module:16px; margin-inline:12px}
+  .training-card, .where-card{--r-module:16px; padding:var(--sp-4)}
   .page-hero{padding-block:40px 32px}
   .page-hero h1{font-size:clamp(2.4rem,11vw,2.9rem)}
-  .cta-row .btn{width:100%; text-align:center}
+  .cta-row .btn, .where-card .btn{width:100%; text-align:center}
+  .event{grid-template-columns:72px minmax(0,1fr); gap:var(--sp-3)}
+  .ev-meta{grid-column:2}
+  .date .day{font-size:1.6rem}
+  .ev-main h3{font-size:1.25rem}
   .foot-links{flex-direction:column; gap:0; width:100%}
   .foot-links a{padding-block:12px; border-bottom:1px solid rgba(255,255,255,0.12)}
 }
@@ -130,6 +158,7 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
 .media img{max-height:min(60vh,480px)}
 .hero .media img, .hero-visual .media img{max-height:min(58vh,460px)}
 
+.event-empty{padding:32px 0; font-weight:600; color:var(--ink-soft); border-bottom:2px solid var(--line)}
 
 /* Module text colours: light bands = maroon tag, dark title, maroon highlight. Dark bands = yellow tag, white title, yellow highlight. */
 main h1 .hl, main h2 .hl{color:var(--maroon-600)}
@@ -145,6 +174,9 @@ main .cta-module h2 .hl, main .cta-module h2 .accent{color:var(--yellow-500)}
 main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .link-cta.on-dark{color:#FFFFFF !important}
 
+/* Secondary CTA base (matches the homepage) */
+.link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600)}
+.link-cta:hover{color:var(--maroon-700)}
 /* CTA hovers: primary lifts with a shine; secondary redraws its underline and nudges the arrow. */
 .btn{position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
 .btn-primary::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%); transform:skewX(-20deg); pointer-events:none}
@@ -159,6 +191,22 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 @keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
 @keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+
+/* Schedule: hero image, location link, social card */
+.hero-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center}
+.hero-media img{aspect-ratio:16/10}
+@media (max-width:900px){ .hero-split{grid-template-columns:1fr} }
+.item .loc-link{color:#FFFFFF; text-decoration:none; background:linear-gradient(var(--yellow-500),var(--yellow-500)) left bottom / 100% 3px no-repeat; padding-bottom:2px}
+.item .loc-link:hover{color:var(--yellow-500)}
+.item .addr{display:block; margin-top:6px; font-size:0.85rem; color:rgba(255,255,255,0.7)}
+.social-card .ev-meta{margin-top:var(--sp-2)}
+.social-card .cta-row{margin-top:var(--sp-2)}
+.ev-link{color:inherit; text-decoration:none}
+.ev-link:hover{color:var(--maroon-600)}
+.back{color:inherit; text-decoration:none}
+.back:hover{color:var(--maroon-700)}
+.hero-media.anim .anim-in, .hero-media.anim video{display:block; width:100%; aspect-ratio:16/10; object-fit:contain; background:#17120F; border-radius:12px}
+@media (prefers-reduced-motion:reduce){ .hero-media.anim video{animation:none} }
 </style>
 </head>
 <body>
@@ -170,14 +218,14 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <span class="brand-word">SAN DIEGO <span class="lions">LIONS</span></span>
     </a>
     <nav class="links" aria-label="Main">
-      <a href="schedule.html">Schedule</a>
-      <a href="board.html" aria-current="page">Board Members</a>
+      <a href="schedule.html" >Schedule</a>
+      <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -185,149 +233,47 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </div>
   </div>
   <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Site menu">
-      <a class="menu-link" href="schedule.html">Schedule</a>
-      <a class="menu-link" href="board.html" aria-current="page">Board Members</a>
+      <a class="menu-link" href="schedule.html" >Schedule</a>
+      <a class="menu-link" href="about.html">About</a>
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
       <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
     </nav>
 </header>
 
 <main>
   <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Behind the scenes</p>
-      <h1>Meet the <span class="accent">Board</span></h1>
-      <div class="rule"></div>
-      <p class="lead">The volunteers who keep the Lions running — on the field and off it.</p>
-    </div>
-  </section>
-
-  <section class="board">
-    <div class="wrap">
-      <div class="board-grid">
-        <!-- Board member photo: replace the ph-photo div with <img src="images/NAME.jpg" alt="NAME" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px"> -->
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">BH</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">President</span>
-              <h3>Brendan Heussler</h3>
-              <p style="margin-top:12px">A four-time board veteran and the club’s primary ruckman, Brendan’s focus is “solely on the success of the club — on the field and off,” building on the 2024 season.</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">LG</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Vice President</span>
-              <h3>Lukas Golson</h3>
-              <p style="margin-top:12px">A seven-year full forward in his second year on the board, Lukas is “excited for one final crack at winning another National title with the Lions.”</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">SL</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Director, Football Operations</span>
-              <h3>Seb Lindner</h3>
-              <p style="margin-top:12px">An Australian expat and former Lions winger, Seb “bridges the gap between traditional Australian Rules Football and the emerging San Diego footy scene.”</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">PF</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Director, Sponsorships</span>
-              <h3>Paul Fields</h3>
-              <p style="margin-top:12px">From Perth, with WAFL experience at Swan Districts, Paul is “dedicated to nurturing new talent and onboarding passionate players to the game of Aussie Rules.”</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">DW</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Director, Growth (Recruitment)</span>
-              <h3>Dwight Wells</h3>
-              <p style="margin-top:12px">A San Diego local, Dwight joined in 2024 with no prior footy experience and went to Nationals in Austin. Now he’s focused on “getting as many new members as possible.”</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">ES</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Social Director</span>
-              <h3>Edward Sharp</h3>
-              <p style="margin-top:12px">A Lion since 2021, originally from Kent, England, Edward plays midfield and wants “an incredible club culture based on togetherness, engagement, and enjoyment on and off the field.”</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">KP</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Member at Large</span>
-              <h3>Kenzi Pfeifer</h3>
-              <p style="margin-top:12px">The board’s first female member, Kenzi is eager to establish a women’s side for the club.</p>
-            </div>
-          </article>
-          <article class="member">
-            <div class="frame">
-              <div class="ph-photo">
-                <span class="initials" aria-hidden="true">JR</span>
-                
-              </div>
-            </div>
-            <div class="member-copy">
-              <span class="role">Secretary</span>
-              <h3>Jeffrey “Puke” Robinson</h3>
-              <p style="margin-top:12px">A SoCal native who’s been playing since 2010, Puke joined the Lions in 2022. In his first board year, he’s eager to help the club grow on and off the field.</p>
-            </div>
-          </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-module module on-dark">
-    <div class="wrap cta-split">
+    <div class="wrap hero-split">
       <div>
-        <p class="eyebrow">Get involved</p>
-        <h2>Every club needs people <span class="hl">behind the scenes</span></h2>
-        <p>Interested in helping run the Lions? Reach out and introduce yourself.</p>
-        <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Get in touch</a>
-        <a class="link-cta on-dark" href="life-members.html">Meet our life members <span class="arr" aria-hidden="true">→</span></a>
+      <p class="eyebrow"><a class="back" href="schedule.html">← Schedule</a> · Social event</p>
+      <h1>Australia <span class="accent">Day</span></h1>
+      <div class="rule"></div>
+      <p class="lead">Missing home, or just curious? Spend Australia Day with the Lions: a potluck, cold drinks and a family-friendly game of footy at NTC Park. Bring your mates and the kids, and bring a plate to share.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://sandiegolions-australiaday.netlify.app/" rel="noopener">RSVP</a>
+        <a class="link-cta" href="https://www.google.com/maps/search/?api=1&amp;query=32.7356229%2C-117.2125252" rel="noopener">Get directions <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      </div>
+      <figure class="media hero-media anim"><video src="images/events/aus-day-bring-a-plate.mp4" poster="images/events/aus-day-bring-a-plate.jpg" autoplay muted loop playsinline aria-label="Animation: a Lion fires up the barbie while the potluck table fills with meat pies, sausage rolls and sweets"></video></figure>
+    </div>
+  </section>
+
+  <section class="basics">
+    <div class="wrap basics-grid">
+      <div class="training-card">
+        <span class="card-label">The details</span>
+        <div class="items">
+          <div class="item"><b>When</b><span>Sat, Jan 23</span></div>
+          <div class="item"><b>Time</b><span>12 – 4 PM</span></div>
+          <div class="item"><b>Where</b><span><a class="loc-link" href="https://www.google.com/maps/search/?api=1&amp;query=32.7356229%2C-117.2125252" rel="noopener">NTC Park, Liberty Station</a></span><small class="addr">2455 Cushing Rd, San Diego, CA 92106</small></div>
         </div>
       </div>
-      <figure class="media"><img src="images/board-sideline.jpg" alt="Lions coaches and players talking on the sideline"></figure>
+      <div class="where-card">
+        <span class="card-label">Finding us</span>
+        <h3>Look for the Lions tent</h3>
+        <p>Head to the circles of trees in the middle of the park, between Cushing Rd and the boat channel. Look for the Lions tent and the Aussie flags.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -340,7 +286,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="schedule.html">Schedule</a>
-      <a href="board.html">Board Members</a>
+      <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>

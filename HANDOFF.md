@@ -1,6 +1,6 @@
 # San Diego Lions: how our tech is set up
 
-The one place to look for which club accounts exist, who manages them, how to update the website, and what is still to do. Last updated: December 16, 2026.
+The one place to look for which club accounts exist, who manages them, how to update the website, and what is still to do. Last updated: December 28, 2026.
 
 **Never write passwords, 2FA codes, API keys or personal phone numbers/emails in this file.** Logins live in [the club's shared password manager — to be decided].
 
@@ -51,6 +51,8 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 | Website form replies | Google Sheet "Lions website enquiries" (club Google account; not set up yet) |
 | Recruitment plan, lifecycle, outreach drafts | Recruitment repo (moves into the `sandiegolions` GitHub org after Australia Day) |
 | Recruit contact details | Lions Recruitment Pool Google Sheet only, never in GitHub |
+| Life members list | "History" Google Sheet, "Life Members" tab. After editing it, ask Claude to "update life members from the sheet". |
+| Australia Day RSVP form | Separate Netlify page linked from `australia-day.html` (built in the recruitment repo) |
 
 ## Still to do
 
@@ -61,6 +63,14 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 - [ ] Check the domain's DNS and email settings on Squarespace.
 - [ ] Add sandiegolions.com as a custom domain in Cloudflare and update DNS.
 - [ ] Once the site loads on sandiegolions.com, cancel the Squarespace website plan (keep the domain registration).
+
+**About page** (`about.html`, replaced the Board page; old Board links redirect):
+
+- [ ] Replace the yellow FPO placeholders: club story, Metro league details, women's footy copy.
+- [ ] Add 1–2 Nationals YouTube highlight links.
+- [ ] Add championship years plus 2 celebration photos each for Division 1 and Division 4.
+- [ ] Optional: a board group photo.
+- [ ] Confirm the "Add to calendar" link on the Schedule training card.
 
 **Account safety:**
 

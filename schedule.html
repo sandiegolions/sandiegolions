@@ -174,6 +174,9 @@ main .cta-module h2 .hl, main .cta-module h2 .accent{color:var(--yellow-500)}
 main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .link-cta.on-dark{color:#FFFFFF !important}
 
+/* Secondary CTA base (matches the homepage) */
+.link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600)}
+.link-cta:hover{color:var(--maroon-700)}
 /* CTA hovers: primary lifts with a shine; secondary redraws its underline and nudges the arrow. */
 .btn{position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
 .btn-primary::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%); transform:skewX(-20deg); pointer-events:none}
@@ -188,6 +191,51 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 @keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
 @keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+
+/* Schedule: hero image, location link, social card */
+.hero-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center}
+.hero-media img{aspect-ratio:16/10}
+@media (max-width:900px){ .hero-split{grid-template-columns:1fr} }
+.item .loc-link{color:#FFFFFF; text-decoration:none; background:linear-gradient(var(--yellow-500),var(--yellow-500)) left bottom / 100% 3px no-repeat; padding-bottom:2px}
+.item .loc-link:hover{color:var(--yellow-500)}
+.item .addr{display:block; margin-top:6px; font-size:0.85rem; color:rgba(255,255,255,0.7)}
+.social-card .ev-meta{margin-top:var(--sp-2)}
+.social-card .cta-row{margin-top:var(--sp-2)}
+.ev-link{color:inherit; text-decoration:none}
+.ev-link:hover{color:var(--maroon-600)}
+
+/* Photo compare slider */
+.compare{--pos:50%; position:relative}
+.compare .cmp-in{position:relative; aspect-ratio:3/2; overflow:hidden; border-radius:12px; touch-action:pan-y}
+.compare .cmp-in img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; aspect-ratio:auto; border-radius:0; pointer-events:none; user-select:none}
+.compare .cmp-b{clip-path:inset(0 0 0 var(--pos))}
+.compare .cmp-line{position:absolute; top:0; bottom:0; left:var(--pos); width:4px; margin-left:-2px; background:var(--yellow-500); pointer-events:none}
+.compare .cmp-knob{position:absolute; top:50%; left:var(--pos); width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:var(--yellow-500); color:var(--charcoal); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; box-shadow:0 6px 16px rgba(0,0,0,.35); pointer-events:none}
+.compare .cmp-tag{position:absolute; top:12px; padding:4px 10px; border-radius:2px; background:rgba(23,17,15,.82); color:#FFFFFF; font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; pointer-events:none}
+.compare .cmp-tag.a{left:12px}
+.compare .cmp-tag.b{right:12px}
+.compare input[type=range]{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize}
+.compare input[type=range]:focus-visible + .cmp-knob{outline:3px solid #FFFFFF; outline-offset:2px}
+
+/* Schedule cards: same layout for training and the next social */
+.sched-card{border-radius:var(--r-module); padding:var(--sp-5) clamp(24px,4vw,44px); display:flex; flex-direction:column; gap:var(--sp-4)}
+.sched-card.dark{background:var(--charcoal); color:#FFFFFF}
+.sched-card.light{background:var(--white); border:2px solid var(--charcoal); color:var(--ink)}
+.sched-card .card-label{margin:0}
+.sched-card.dark .card-label{color:var(--yellow-500)}
+.sched-card.light .card-label{color:var(--maroon-600)}
+.sched-card h3{font-size:clamp(1.8rem,3vw,2.4rem); margin-top:-8px}
+.sched-card .items{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-4)}
+.sched-card.light .item b{color:var(--maroon-600)}
+.sched-card.light .item .loc-link{color:var(--ink)}
+.sched-card.light .item .loc-link:hover{color:var(--maroon-600)}
+.sched-card.light .item .addr{color:var(--ink-soft)}
+.sched-card .cta-row{margin-top:auto; padding-top:var(--sp-2)}
+@media (max-width:520px){ .sched-card .items{grid-template-columns:1fr} }
+.event{grid-template-columns:88px minmax(0,1fr) auto}
+.ev-meta{align-items:flex-end; flex-wrap:nowrap}
+.ev-meta .ev-cta{white-space:nowrap; margin-bottom:2px}
+@media (max-width:760px){ .event{grid-template-columns:72px minmax(0,1fr)} .event .ev-meta{grid-column:1 / -1; flex-wrap:wrap} }
 </style>
 </head>
 <body>
@@ -200,13 +248,13 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </a>
     <nav class="links" aria-label="Main">
       <a href="schedule.html" aria-current="page">Schedule</a>
-      <a href="board.html">Board Members</a>
+      <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -215,52 +263,66 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
   </div>
   <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Site menu">
       <a class="menu-link" href="schedule.html" aria-current="page">Schedule</a>
-      <a class="menu-link" href="board.html">Board Members</a>
+      <a class="menu-link" href="about.html">About</a>
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
       <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
     </nav>
 </header>
 
 <main>
   <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Training &amp; Games</p>
+    <div class="wrap hero-split">
+      <div>
+      <p class="eyebrow">Training, Games &amp; Events</p>
       <h1>The full <span class="accent">schedule</span></h1>
       <div class="rule"></div>
       <p class="lead">We're in the off-season. Training starts back up in March/April, and games and socials will appear in the calendar below as they're confirmed.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#">Add to your calendar</a>
-        <a class="link-cta" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions <span class="arr" aria-hidden="true">→</span></a>
       </div>
+      <figure class="media compare hero-media" data-compare>
+        <div class="cmp-in">
+          <img class="cmp-a" src="images/team-nationals-white.jpg" alt="The Lions team photo at Nationals" style="object-position:50% 45%">
+          <img class="cmp-b" src="images/social-costume.jpg" alt="Lions members in costume at a club party" style="object-position:50% 55%">
+          <span class="cmp-line"></span>
+          <span class="cmp-tag a">The team</span><span class="cmp-tag b">The socials</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the team photo and the socials photo">
+          <span class="cmp-knob" aria-hidden="true">⇆</span>
+        </div>
+      </figure>
     </div>
   </section>
 
   <section class="basics">
     <div class="wrap basics-grid">
-      <!-- TRAINING: when the season starts, delete the word hidden from the in-season card below and add hidden to the Off-season card underneath it. -->
-      <div class="training-card" hidden>
+      <!-- TRAINING: when the season starts, change the title to "In season" and "Back in" to "Season / April to mid-October". -->
+      <div class="sched-card dark">
         <span class="card-label">Training</span>
-        <div class="items">
-          <div class="item"><b>Days</b><span>Tuesdays &amp; Thursdays</span></div>
-          <div class="item"><b>Time</b><span>5:30 – 7:30 PM</span></div>
-          <div class="item"><b>Season</b><span>April to mid-October</span></div>
-        </div>
-      </div>
-      <div class="training-card">
-        <span class="card-label">Training · Off-season</span>
+        <h3>Off-season</h3>
         <div class="items">
           <div class="item"><b>Back in</b><span>March / April</span></div>
           <div class="item"><b>Days</b><span>Tuesdays &amp; Thursdays</span></div>
           <div class="item"><b>Time</b><span>5:30 – 7:30 PM</span></div>
+          <div class="item"><b>Where</b><span><a class="loc-link" href="https://www.google.com/maps/search/?api=1&amp;query=8810+Judicial+Dr+San+Diego+CA+92122" rel="noopener">Nobel Athletic Area</a></span><small class="addr">8810 Judicial Dr, San Diego</small></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#">Add to calendar</a>
+          <a class="link-cta on-dark" href="contact.html">Join the Lions <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="where-card">
-        <span class="card-label">Where we train</span>
-        <h3>Nobel Athletic Area</h3>
-        <p>8810 Judicial Dr, San Diego, CA 92122</p>
-        <a class="link-cta" href="https://www.google.com/maps/search/?api=1&amp;query=8810+Judicial+Dr+San+Diego+CA+92122">Get directions <span class="arr" aria-hidden="true">→</span></a>
+      <!-- NEXT SOCIAL EVENT: swap in the next one after each event. -->
+      <div class="sched-card light">
+        <span class="card-label">Next social event</span>
+        <h3>Australia Day</h3>
+        <div class="items">
+          <div class="item"><b>When</b><span>Sat, Jan 23</span></div>
+          <div class="item"><b>Time</b><span>12 – 4 PM</span></div>
+          <div class="item"><b>Where</b><span><a class="loc-link" href="https://www.google.com/maps/search/?api=1&amp;query=32.7356229%2C-117.2125252" rel="noopener">NTC Park, Liberty Station</a></span><small class="addr">2455 Cushing Rd, San Diego</small></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://sandiegolions-australiaday.netlify.app/" rel="noopener">RSVP</a>
+          <a class="link-cta" href="australia-day.html">Event details <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -286,7 +348,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
           <div class="ev-meta"><span><b>Time</b>10:00 AM</span><span><b>Where</b>VENUE</span></div>
         </li>
         When you add the first event, delete the event-empty line below. -->
-        <li class="event-empty">Next season’s games and socials will be posted here as soon as they’re confirmed. Training starts back up in March/April; see the card above.</li>
+        <li class="event" data-type="social">
+          <div class="date"><span class="mon">JAN</span><span class="day">23</span></div>
+          <div class="ev-main"><span class="tag tag-social">Social</span><h3><a class="ev-link" href="australia-day.html">Australia Day</a></h3></div>
+          <div class="ev-meta"><span><b>Time</b>12 – 4 PM</span><span><b>Where</b>NTC Park, Liberty Station</span><a class="link-cta ev-cta" href="australia-day.html">Details &amp; RSVP <span class="arr" aria-hidden="true">→</span></a></div>
+        </li>
       </ul>
     </div>
   </section>
@@ -298,8 +364,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         <h2>No experience <span class="hl">necessary</span></h2>
         <p>When training returns in March/April, come to a Tuesday or Thursday session and we'll teach you the rules and the skills from scratch.</p>
         <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
-        <a class="link-cta on-dark" href="contact.html">Contact us <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+        <a class="link-cta on-dark" href="about.html">Learn more <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="media"><img src="images/walkout.jpg" alt="Lions players walking out onto the field"></figure>
@@ -315,7 +381,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="schedule.html">Schedule</a>
-      <a href="board.html">Board Members</a>
+      <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>

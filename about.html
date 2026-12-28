@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the Lions | San Diego Lions AFC</title>
+<meta name="description" content="About the San Diego Lions: our Metro league, women’s footy, Nationals titles and the board that runs the club.">
+<link rel="icon" type="image/png" href="images/lions-logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About the Lions | San Diego Lions AFC">
+<meta property="og:description" content="About the San Diego Lions: our Metro league, women’s footy, Nationals titles and the board that runs the club.">
+<meta property="og:image" content="https://sandiegolions.com/images/hero-team-nationals.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Work+Sans:wght@400;500;600;700;800&amp;family=Permanent+Marker&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0; background:var(--white); color:var(--ink); font-family:"Work Sans","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1200px; margin:0 auto; padding-inline:clamp(20px,4vw,40px)}
+h1,h2,h3{font-family:"Anton","Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0.012em; text-wrap:balance; line-height:1.0; margin:0}
+p{line-height:1.7; color:var(--ink-soft); margin:0}
+a{color:inherit}
+img{max-width:100%; display:block}
+
+/* Nav */
+header.site{position:sticky; top:0; z-index:20; background:var(--white); border-bottom:3px solid var(--charcoal)}
+.nav-row{display:flex; align-items:center; justify-content:space-between; gap:var(--sp-4); padding-block:12px}
+.brand{display:flex; align-items:center; gap:14px; text-decoration:none; min-width:0}
+.brand img{height:38px; width:auto}
+.brand-word{font-family:"Anton",sans-serif; font-size:1.2rem; letter-spacing:0.02em; white-space:nowrap}
+.brand-word .lions{color:var(--maroon-600)}
+nav.links{display:flex; gap:28px; flex-wrap:nowrap}
+nav.links a{font-size:0.8rem; white-space:nowrap; text-transform:uppercase; letter-spacing:0.07em; font-weight:700; text-decoration:none; color:var(--ink); position:relative; padding-bottom:4px}
+nav.links a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:3px; background:var(--yellow-500); transition:right .18s ease}
+nav.links a:hover::after, nav.links a:focus-visible::after, nav.links a[aria-current="page"]::after{right:0}
+nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3px}
+.nav-actions{display:flex; align-items:center; gap:12px}
+.menu-btn{display:none; width:44px; height:44px; align-items:center; justify-content:center; padding:0; background:transparent; color:var(--ink); border:2px solid var(--charcoal); border-radius:var(--r-btn); cursor:pointer}
+.menu-btn svg{width:22px; height:22px}
+.menu-btn:focus-visible{outline:2px solid var(--maroon-600); outline-offset:2px}
+.mobile-menu{display:none}
+
+/* Buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-family:inherit; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; min-height:48px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap; cursor:pointer; transition:background-color .15s, border-color .15s}
+.btn-sm{padding:12px 20px; min-height:44px; font-size:0.8rem}
+/* Two CTA styles, same on every page. Primary: yellow fill. Secondary: outline, maroon on light backgrounds, white on dark (add on-dark). */
+.btn-primary{background:var(--yellow-500); border-color:var(--yellow-500); color:var(--charcoal)}
+.btn-primary:hover{background:var(--yellow-600); border-color:var(--yellow-600)}
+.btn-ghost{background:transparent; border-color:var(--maroon-600); color:var(--maroon-600)}
+.btn-ghost:hover{background:var(--maroon-50)}
+.btn-ghost.on-dark{background:transparent; border-color:#FFFFFF; color:#FFFFFF}
+.btn-ghost.on-dark:hover{background:rgba(255,255,255,0.12)}
+.btn:focus-visible{outline:2px solid var(--yellow-500); outline-offset:2px}
+.link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600); border-bottom:3px solid var(--yellow-500); padding-bottom:3px}
+.cta-row{display:flex; gap:var(--sp-3); flex-wrap:wrap}
+
+/* Type + modules */
+.eyebrow{font-size:0.8rem; text-transform:uppercase; letter-spacing:0.16em; font-weight:800; color:var(--maroon-600); margin-bottom:var(--sp-3)}
+.eyebrow-light{color:var(--yellow-500)}
+.rule{width:64px; height:5px; background:var(--yellow-500); margin-block:20px}
+.module{border-radius:var(--r-module); margin-inline:clamp(12px,3vw,32px)}
+.module .wrap{max-width:1160px}
+.on-dark h2{color:#FFFFFF; font-size:clamp(1.8rem,3vw,2.5rem)}
+.on-dark p{color:var(--maroon-100)}
+
+/* Page hero */
+.page-hero{padding-block:clamp(40px,5vw,72px) clamp(32px,4vw,48px)}
+.page-hero h1{font-size:clamp(2.3rem,4.2vw,3.4rem)}
+.page-hero h1 .accent{color:var(--maroon-600)}
+.page-hero .lead{font-size:1.05rem; font-weight:500; max-width:56ch}
+
+/* Photo placeholder in the white photo frame */
+.frame{background:var(--frame); padding:10px; border-radius:20px; box-shadow:0 14px 28px -14px rgba(23,17,15,0.35); border:1px solid var(--line)}
+.ph-photo{position:relative; aspect-ratio:4/5; border-radius:12px; background:var(--maroon-50); display:flex; align-items:center; justify-content:center; overflow:hidden}
+.ph-photo .initials{font-family:"Anton",sans-serif; font-size:3.4rem; color:var(--maroon-600); opacity:0.5}
+.ph-photo .ph-tag{position:absolute; left:10px; bottom:10px; font-size:0.66rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; background:var(--white); color:var(--ink-soft); padding:4px 8px; border-radius:2px}
+
+/* Board grid */
+.board{padding-bottom:clamp(56px,6vw,88px)}
+.board-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(250px,100%),1fr)); gap:clamp(24px,3vw,40px) var(--sp-4)}
+.member{display:flex; flex-direction:column; gap:var(--sp-3)}
+.member .role{font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--maroon-600)}
+.member h3{font-size:1.4rem; margin-top:4px}
+.member p{font-size:0.95rem}
+.member-copy::before{content:""; display:block; width:40px; height:5px; background:var(--yellow-500); margin-bottom:var(--sp-3)}
+
+/* Closing CTA module */
+.cta-module{background:var(--maroon-600); color:#FFFFFF; padding-block:clamp(40px,5vw,64px)}
+.cta-split{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(380px,100%),1fr)); gap:clamp(32px,5vw,56px); align-items:center}
+.cta-split .cta-row{margin-top:var(--sp-5)}
+.media{margin:0; background:var(--frame); padding:12px; border-radius:22px; box-shadow:0 18px 32px -14px rgba(0,0,0,0.45); transform:rotate(1.4deg)}
+.media img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px}
+@media (max-width:640px){ .media{transform:none} }
+.cta-split p{margin-top:var(--sp-3); max-width:52ch}
+
+/* Footer */
+footer.site{background:var(--charcoal); color:rgba(255,255,255,0.75); margin-top:clamp(48px,6vw,80px)}
+footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:var(--sp-5); justify-content:space-between; align-items:center}
+.foot-brand{display:flex; align-items:center; gap:12px}
+.foot-brand img{height:32px; filter:brightness(0) invert(1)}
+.foot-brand .brand-word{color:#FFFFFF}
+.foot-links{display:flex; gap:var(--sp-4); flex-wrap:wrap}
+.foot-links a{font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; color:rgba(255,255,255,0.75); overflow-wrap:anywhere}
+.foot-links a:hover{color:var(--yellow-500)}
+.foot-meta{font-size:0.78rem; color:rgba(255,255,255,0.55); width:100%; padding-top:var(--sp-4); border-top:1px solid rgba(255,255,255,0.14); margin-top:var(--sp-2)}
+
+@media (max-width:1100px){
+  nav.links{display:none}
+  .menu-btn{display:inline-flex}
+  .mobile-menu{display:flex; flex-direction:column; padding:0 clamp(20px,4vw,40px) var(--sp-4); border-top:1px solid var(--line); background:var(--white)}
+  .mobile-menu a.menu-link{display:block; padding:14px 0; font-size:1rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; color:var(--ink); border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:var(--sp-4); text-align:center}
+}
+@media (max-width:640px){
+  .nav-row{padding-block:12px; gap:var(--sp-3)}
+  .brand{gap:10px}
+  .brand img{height:36px}
+  .brand-word{font-size:1.05rem}
+  .module{--r-module:16px; margin-inline:12px}
+  .page-hero{padding-block:40px 32px}
+  .page-hero h1{font-size:clamp(2.4rem,11vw,2.9rem)}
+  .cta-row .btn{width:100%; text-align:center}
+  .foot-links{flex-direction:column; gap:0; width:100%}
+  .foot-links a{padding-block:12px; border-bottom:1px solid rgba(255,255,255,0.12)}
+}
+@media (max-width:520px){ .nav-actions .btn{display:none} }
+[hidden]{display:none !important}
+/* Laptop fit: no photo taller than ~60% of the screen */
+.media img{max-height:min(60vh,480px)}
+.hero .media img, .hero-visual .media img{max-height:min(58vh,460px)}
+
+
+/* Module text colours: light bands = maroon tag, dark title, maroon highlight. Dark bands = yellow tag, white title, yellow highlight. */
+main h1 .hl, main h2 .hl{color:var(--maroon-600)}
+main .cta-module .eyebrow{color:var(--yellow-500) !important}
+main .cta-module h2{color:#FFFFFF}
+main .cta-module h2 .hl, main .cta-module h2 .accent{color:var(--yellow-500)}
+
+/* Page title: same size as the homepage hero title on every page. */
+.page-hero h1{font-size:clamp(2.2rem,2.9vw,3.2rem) !important; line-height:0.92}
+@media (min-width:761px){ .page-hero h1{font-size:calc((clamp(340px,28vw,460px) - 24px) * 0.175) !important} }
+
+/* Module titles: one size everywhere. Secondary CTAs are underlined links. */
+main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
+.link-cta.on-dark{color:#FFFFFF !important}
+
+/* Secondary CTA base (matches the homepage) */
+.link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600)}
+.link-cta:hover{color:var(--maroon-700)}
+/* CTA hovers: primary lifts with a shine; secondary redraws its underline and nudges the arrow. */
+.btn{position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
+.btn-primary::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%); transform:skewX(-20deg); pointer-events:none}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 22px -8px rgba(247,188,60,.75)}
+.btn-primary:hover::after{animation:btnShine .6s ease}
+.btn-primary:active{transform:translateY(0); box-shadow:none}
+@keyframes btnShine{from{left:-60%}to{left:120%}}
+.link-cta{border-bottom:0 !important; padding-bottom:6px; background:linear-gradient(var(--yellow-500),var(--yellow-500)) left bottom / 100% 3px no-repeat}
+.link-cta .arr{display:inline-block; transition:transform .25s ease}
+.link-cta:hover{animation:lineRedraw .5s ease}
+.link-cta:hover .arr{transform:translateX(6px); animation:arrNudge .5s ease .45s 1}
+@keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
+@keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+
+/* About page */
+.hero-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,64px); align-items:center}
+.hero-media img{aspect-ratio:16/10}
+.about-sec{padding-block:clamp(56px,7vw,96px)}
+.about-sec.alt{background:var(--maroon-50)}
+.about-sec h2{margin-top:var(--sp-2)}
+.about-sec .lead{margin-top:var(--sp-3); max-width:520px}
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,72px); align-items:center}
+.split.flip .media{transform:rotate(-1.4deg)}
+@media (max-width:900px){ .hero-split, .split{grid-template-columns:1fr} .split.flip .media{order:2} }
+.facts{list-style:none; margin:var(--sp-5) 0 0; padding:0; display:grid; gap:var(--sp-3)}
+.facts li{display:grid; grid-template-columns:90px 1fr; gap:var(--sp-3); padding-bottom:var(--sp-3); border-bottom:2px solid var(--line)}
+.facts b{font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--maroon-600); padding-top:3px}
+.sec-head{margin-bottom:clamp(28px,4vw,48px)}
+.fpo{display:inline-block; vertical-align:middle; margin-right:6px; padding:2px 7px; border-radius:2px; background:var(--yellow-500); color:var(--charcoal); font-family:"Work Sans",sans-serif; font-size:0.62rem; font-weight:800; letter-spacing:0.14em; font-style:normal}
+.fpo-box{margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:repeating-linear-gradient(135deg,var(--maroon-50) 0 14px,#FFFFFF 14px 28px); border:2px dashed var(--maroon-600); border-radius:14px; color:var(--maroon-600); font-weight:800; text-transform:uppercase; letter-spacing:0.08em; font-size:0.8rem; text-align:center}
+.video-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr)); gap:var(--sp-5)}
+.video-fpo{aspect-ratio:16/9}
+.video-fpo .play{width:64px; height:64px; border-radius:50%; background:var(--charcoal); color:var(--yellow-500); display:flex; align-items:center; justify-content:center; font-size:1.4rem; padding-left:4px}
+.video-fpo small{font-weight:600; text-transform:none; letter-spacing:0; color:var(--ink-soft)}
+.champ-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:clamp(24px,3vw,36px)}
+.champ .frame{margin:0 0 var(--sp-4)}
+.champ .frame img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; display:block}
+.champ .frame.fpo-box{aspect-ratio:4/3; padding:10px}
+.champ .yr{display:block; font-family:"Anton",sans-serif; font-size:2.6rem; line-height:1; color:var(--maroon-600)}
+.champ h3{margin-top:6px; font-size:1.3rem}
+.champ p{margin-top:8px; color:var(--ink-soft)}
+.board{padding-top:clamp(56px,7vw,96px)}
+.group-fpo{aspect-ratio:21/6; margin-bottom:clamp(28px,4vw,48px)}
+
+/* Photo compare slider */
+.compare{--pos:50%; position:relative}
+.compare .cmp-in{position:relative; aspect-ratio:3/2; overflow:hidden; border-radius:12px; touch-action:pan-y}
+.compare .cmp-in img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; aspect-ratio:auto; border-radius:0; pointer-events:none; user-select:none}
+.compare .cmp-b{clip-path:inset(0 0 0 var(--pos))}
+.compare .cmp-line{position:absolute; top:0; bottom:0; left:var(--pos); width:4px; margin-left:-2px; background:var(--yellow-500); pointer-events:none}
+.compare .cmp-knob{position:absolute; top:50%; left:var(--pos); width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:var(--yellow-500); color:var(--charcoal); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; box-shadow:0 6px 16px rgba(0,0,0,.35); pointer-events:none}
+.compare .cmp-tag{position:absolute; top:12px; padding:4px 10px; border-radius:2px; background:rgba(23,17,15,.82); color:#FFFFFF; font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; pointer-events:none}
+.compare .cmp-tag.a{left:12px}
+.compare .cmp-tag.b{right:12px}
+.compare input[type=range]{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize}
+.compare input[type=range]:focus-visible + .cmp-knob{outline:3px solid #FFFFFF; outline-offset:2px}
+
+.div-list{display:grid; gap:clamp(28px,4vw,48px)}
+.div-row{display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:center; padding-bottom:clamp(28px,4vw,48px); border-bottom:2px solid rgba(23,17,15,.12)}
+.div-row:last-child{border-bottom:0; padding-bottom:0}
+.div-head .yr{display:block; font-family:"Anton",sans-serif; font-size:clamp(3rem,5vw,4.2rem); line-height:.9; color:var(--maroon-600)}
+.div-head h3{margin-top:8px; font-size:1.6rem}
+.div-head .years{margin-top:4px; font-weight:800; letter-spacing:.06em; color:var(--ink)}
+.div-head p{margin-top:8px; color:var(--ink-soft)}
+.div-photos{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4)}
+.div-photos .frame{margin:0}
+.div-photos .frame img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; display:block}
+.div-photos .frame.fpo-box{aspect-ratio:4/3; padding:10px}
+@media (max-width:800px){ .div-row{grid-template-columns:1fr} }
+.board-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:0 var(--sp-5); border-top:3px solid var(--charcoal)}
+.board-list li{padding:var(--sp-4) 0; border-bottom:2px solid var(--line)}
+.board-list .role{display:block; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--maroon-600)}
+.board-list b{display:block; margin-top:6px; font-family:"Anton",sans-serif; font-weight:400; font-size:1.45rem; text-transform:uppercase; letter-spacing:.01em}
+.board{padding-bottom:clamp(56px,7vw,96px)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="index.html">
+      <img src="images/lions-logo.png" alt="San Diego Lions logo">
+      <span class="brand-word">SAN DIEGO <span class="lions">LIONS</span></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="schedule.html">Schedule</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="life-members.html">Life Members</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Site menu">
+      <a class="menu-link" href="schedule.html">Schedule</a>
+      <a class="menu-link" href="about.html" aria-current="page">About</a>
+      <a class="menu-link" href="life-members.html">Life Members</a>
+      <a class="menu-link" href="sponsors.html">Sponsors</a>
+      <a class="menu-link" href="contact.html">Contact</a>
+      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+    </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap hero-split">
+      <div>
+      <p class="eyebrow">About the Lions</p>
+      <h1>More than a <span class="accent">footy club</span></h1>
+      <div class="rule"></div>
+      <p class="lead"><span class="fpo">FPO</span> Since 1997, the San Diego Lions have brought Aussie rules to Southern California. A short club story goes here: who we are, who plays, and why people stay.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+        <a class="link-cta" href="schedule.html">See the schedule <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      </div>
+      <figure class="media hero-media"><img src="images/hero-team-nationals.jpg" alt="The Lions team at Nationals"></figure>
+    </div>
+  </section>
+
+  <section class="about-sec">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">How we play</p>
+        <h2>The Metro <span class="accent">league</span></h2>
+        <p class="lead"><span class="fpo">FPO</span> Our intra-club league runs through the season. How teams are picked, when games are played, and what's at stake goes here.</p>
+        <ul class="facts">
+          <li><b>Who</b><span><span class="fpo">FPO</span> Everyone, men and women, all levels</span></li>
+          <li><b>When</b><span><span class="fpo">FPO</span> [Season dates]</span></li>
+          <li><b>Where</b><span><span class="fpo">FPO</span> [Venue]</span></li>
+        </ul>
+      </div>
+      <figure class="media"><img src="images/play/metro-03.jpg" alt="Lions players in a Metro game"></figure>
+    </div>
+  </section>
+
+  <section class="about-sec alt">
+    <div class="wrap split flip">
+      <figure class="media"><img src="images/marquee/women-kick-2.jpg" alt="A Lions player kicking at Nationals"></figure>
+      <div>
+        <p class="eyebrow">Women's footy</p>
+        <h2>One club, <span class="accent">co-ed</span></h2>
+        <p class="lead"><span class="fpo">FPO</span> Women train and play Metro alongside the men. At Nationals, our women combine with clubs like Arizona and Sacramento to field a team. More on how to get involved goes here.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Nationals</p>
+        <h2>Game <span class="accent">highlights</span></h2>
+        <p class="lead"><span class="fpo">FPO</span> Pick one or two Nationals games from YouTube.</p>
+      </div>
+      <div class="video-grid">
+        <div class="fpo-box video-fpo"><span class="play" aria-hidden="true">▶</span><span>Nationals highlight 1</span><small>YouTube embed goes here</small></div>
+        <div class="fpo-box video-fpo"><span class="play" aria-hidden="true">▶</span><span>Nationals highlight 2</span><small>YouTube embed goes here</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-sec alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Our history</p>
+        <h2>National <span class="accent">champions</span></h2>
+        <p class="lead"><span class="fpo">FPO</span> Four national titles: two in Division 1, one in Division 2 and one in Division 4. Years to confirm.</p>
+      </div>
+      <!-- CHAMPIONSHIPS: one row per division, two photos each. -->
+      <div class="div-list">
+        <article class="div-row">
+          <div class="div-head"><span class="yr">Div 1</span><h3>2× national champions</h3><p class="years">[Year] · [Year]</p><p><span class="fpo">FPO</span> A line about the wins.</p></div>
+          <div class="div-photos"><figure class="frame fpo-box"><span class="fpo">FPO</span><span>Celebration photo</span></figure><figure class="frame fpo-box"><span class="fpo">FPO</span><span>Celebration photo</span></figure></div>
+        </article>
+        <article class="div-row">
+          <div class="div-head"><span class="yr">Div 2</span><h3>National champions</h3><p class="years">[Year]</p><p><span class="fpo">FPO</span> A line about the win.</p></div>
+          <div class="div-photos"><figure class="frame"><img src="images/about/nationals-celebrate-mob.jpg" alt="Lions players celebrating the Division 2 national title"></figure><figure class="frame"><img src="images/about/nationals-celebrate-hug.jpg" alt="Lions players hugging after the Division 2 national title"></figure></div>
+        </article>
+        <article class="div-row">
+          <div class="div-head"><span class="yr">Div 4</span><h3>National champions</h3><p class="years">[Year]</p><p><span class="fpo">FPO</span> A line about the win.</p></div>
+          <div class="div-photos"><figure class="frame fpo-box"><span class="fpo">FPO</span><span>Celebration photo</span></figure><figure class="frame fpo-box"><span class="fpo">FPO</span><span>Celebration photo</span></figure></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="board">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Behind the scenes</p>
+        <h2>Meet the <span class="accent">board</span></h2>
+        <p class="lead">The volunteers who keep the Lions running, on the field and off it.</p>
+      </div>
+      <!-- BOARD GROUP PHOTO (optional): replace this placeholder with <img src="images/board-group.jpg" alt="The Lions board">, or delete the figure if we don't have one. -->
+      <figure class="fpo-box group-fpo"><span class="fpo">FPO</span><span>Board group photo (optional)</span></figure>
+      <ul class="board-list">
+          <li><span class="role">President</span><b>Brendan Heussler</b></li>
+          <li><span class="role">Vice President</span><b>Lukas Golson</b></li>
+          <li><span class="role">Director, Football Operations</span><b>Seb Lindner</b></li>
+          <li><span class="role">Director, Sponsorships</span><b>Paul Fields</b></li>
+          <li><span class="role">Director, Growth (Recruitment)</span><b>Dwight Wells</b></li>
+          <li><span class="role">Social Director</span><b>Edward Sharp</b></li>
+          <li><span class="role">Member at Large</span><b>Kenzi Pfeifer</b></li>
+          <li><span class="role">Secretary</span><b>Jeffrey “Puke” Robinson</b></li>
+        </ul>
+    </div>
+  </section>
+
+  <section class="cta-module module on-dark">
+    <div class="wrap cta-split">
+      <div>
+        <p class="eyebrow">Get involved</p>
+        <h2>Every club needs people <span class="hl">behind the scenes</span></h2>
+        <p>Interested in helping run the Lions? Reach out and introduce yourself.</p>
+        <div class="cta-row">
+        <a class="btn btn-primary" href="contact.html">Get in touch</a>
+        <a class="link-cta on-dark" href="life-members.html">Meet our life members <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="media compare" data-compare>
+        <div class="cmp-in">
+          <img class="cmp-a" src="images/team-nationals-white.jpg" alt="The Lions team photo at Nationals" style="object-position:50% 45%">
+          <img class="cmp-b" src="images/social-costume.jpg" alt="Lions members in costume at a club party" style="object-position:50% 55%">
+          <span class="cmp-line"></span>
+          <span class="cmp-tag a">The team</span><span class="cmp-tag b">The socials</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the team photo and the socials photo">
+          <span class="cmp-knob" aria-hidden="true">⇆</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="images/lions-logo.png" alt="San Diego Lions logo">
+      <span class="brand-word">SAN DIEGO LIONS</span>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="schedule.html">Schedule</a>
+      <a href="about.html">About</a>
+      <a href="life-members.html">Life Members</a>
+      <a href="sponsors.html">Sponsors</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/sandiegolions/" rel="noopener">Instagram</a>
+      <a href="mailto:SanDiegoLionsAFC@gmail.com">SanDiegoLionsAFC@gmail.com</a>
+    </nav>
+    <p class="foot-meta">© San Diego Lions Australian Football Club · A 501(c)3 nonprofit</p>
+  </div>
+</footer>
+</div>
+<script src="js/site.js" defer></script>
+</body>
+</html>

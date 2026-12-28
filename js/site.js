@@ -47,4 +47,30 @@
       });
     });
   }
+  // Photo compare slider: drag (or use arrow keys) to reveal more of one photo or the other.
+  document.querySelectorAll('[data-compare]').forEach(function (box) {
+    var range = box.querySelector('input[type=range]');
+    var set = function (v) { box.style.setProperty('--pos', v + '%'); };
+    range.addEventListener('input', function () { box.classList.add('touched'); set(range.value); });
+    set(range.value);
+    // A gentle nudge the first time it comes on screen, so people know it moves.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        // One smooth sway left and right, easing in and out, then back to the middle.
+        var start = null, dur = 2600;
+        var frame = function (now) {
+          if (box.classList.contains('touched')) return;
+          if (start === null) start = now;
+          var t = Math.min((now - start) / dur, 1);
+          var v = 50 + 16 * Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t);
+          range.value = v; set(v.toFixed(2));
+          if (t < 1) requestAnimationFrame(frame);
+        };
+        setTimeout(function () { requestAnimationFrame(frame); }, 400);
+      }, { threshold: 0.6 });
+      io.observe(box);
+    }
+  });
 })();

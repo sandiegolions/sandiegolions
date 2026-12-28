@@ -8,7 +8,8 @@ Plain HTML/CSS/JS. No build step, no framework. Hosted on Cloudflare (Workers), 
 |---|---|
 | `index.html` | Homepage |
 | `schedule.html` | Full schedule (games & socials) |
-| `board.html` | Meet the Board |
+| `about.html` | About the Lions (Metro, women's footy, Nationals, board) |
+| `australia-day.html` | Australia Day event details |
 | `life-members.html` | Life Members timeline |
 | `sponsors.html` | Sponsors |
 | `contact.html` | Contact form (to be switched from Netlify Forms to a Google Sheet + club Gmail before launch) |

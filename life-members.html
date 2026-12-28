@@ -145,6 +145,9 @@ main .cta-module h2 .hl, main .cta-module h2 .accent{color:var(--yellow-500)}
 main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .link-cta.on-dark{color:#FFFFFF !important}
 
+/* Secondary CTA base (matches the homepage) */
+.link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600)}
+.link-cta:hover{color:var(--maroon-700)}
 /* CTA hovers: primary lifts with a shine; secondary redraws its underline and nudges the arrow. */
 .btn{position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
 .btn-primary::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%); transform:skewX(-20deg); pointer-events:none}
@@ -159,6 +162,26 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 @keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
 @keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+.tl-year-tbc{font-size:clamp(1.6rem,3vw,2.4rem)}
+
+/* Photo compare slider */
+.compare{--pos:50%; position:relative}
+.compare .cmp-in{position:relative; aspect-ratio:3/2; overflow:hidden; border-radius:12px; touch-action:pan-y}
+.compare .cmp-in img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; aspect-ratio:auto; border-radius:0; pointer-events:none; user-select:none}
+.compare .cmp-b{clip-path:inset(0 0 0 var(--pos))}
+.compare .cmp-line{position:absolute; top:0; bottom:0; left:var(--pos); width:4px; margin-left:-2px; background:var(--yellow-500); pointer-events:none}
+.compare .cmp-knob{position:absolute; top:50%; left:var(--pos); width:46px; height:46px; margin:-23px 0 0 -23px; border-radius:50%; background:var(--yellow-500); color:var(--charcoal); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.1rem; box-shadow:0 6px 16px rgba(0,0,0,.35); pointer-events:none}
+.compare .cmp-tag{position:absolute; top:12px; padding:4px 10px; border-radius:2px; background:rgba(23,17,15,.82); color:#FFFFFF; font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; pointer-events:none}
+.compare .cmp-tag.a{left:12px}
+.compare .cmp-tag.b{right:12px}
+.compare input[type=range]{position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize}
+.compare input[type=range]:focus-visible + .cmp-knob{outline:3px solid #FFFFFF; outline-offset:2px}
+
+/* Names line up in columns year to year */
+.tl-head, .tl-row{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+.tl-people{display:grid; grid-template-columns:clamp(200px,18vw,250px) max-content; gap:var(--sp-4) 32px}
+@media (min-width:901px){ .tl-person h3{white-space:nowrap} }
+@media (max-width:760px){ .tl-people{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -171,13 +194,13 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </a>
     <nav class="links" aria-label="Main">
       <a href="schedule.html">Schedule</a>
-      <a href="board.html">Board Members</a>
+      <a href="about.html">About</a>
       <a href="life-members.html" aria-current="page">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -186,11 +209,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
   </div>
   <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Site menu">
       <a class="menu-link" href="schedule.html">Schedule</a>
-      <a class="menu-link" href="board.html">Board Members</a>
+      <a class="menu-link" href="about.html">About</a>
       <a class="menu-link" href="life-members.html" aria-current="page">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
       <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
     </nav>
 </header>
 
@@ -208,7 +231,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     <div class="wrap">
       <div class="tl-head" aria-hidden="true"><span>Inducted</span><span>Life members</span></div>
       <ol class="tl">
-        <!-- ADD LIFE MEMBERS HERE: one <li> per induction year, newest year first.
+        <!-- Source of truth: the "Life Members" tab of the club History Google Sheet. Ask Claude to "update life members from the sheet".
+             ADD LIFE MEMBERS HERE: one <li> per induction year, newest year first.
              For two inductees in the same year, repeat the tl-person block inside tl-people. -->
           <li class="tl-row">
             <span class="tl-year">2026</span>
@@ -223,8 +247,37 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2025</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>John Carpenter</h3>
-                <span class="nick">“Johnny”</span>
+                <h3>Aaron Nelson</h3>
+                <span class="nick">“Azza”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Jan Bitmead</h3>
+              </div>
+            </div>
+          </li>
+          <li class="tl-row">
+            <span class="tl-year">2022</span>
+            <div class="tl-people">
+              <div class="tl-person">
+                <h3>Michael Russell</h3>
+                <span class="nick">“Scuba”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Anthony Hubner</h3>
+                <span class="nick">“AJ”</span>
+              </div>
+            </div>
+          </li>
+          <li class="tl-row">
+            <span class="tl-year">2021</span>
+            <div class="tl-people">
+              <div class="tl-person">
+                <h3>Michael Martin</h3>
+                <span class="nick">“Mick”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Cameron Trickey O&#x27;Brien</h3>
+                <span class="nick">“Cammo”</span>
               </div>
             </div>
           </li>
@@ -232,17 +285,80 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2019</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Jeffrey Blankman</h3>
-                <span class="nick">“Jeffo”</span>
+                <h3>Michael Pekonen</h3>
+                <span class="nick">“Pokey”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Simon Schenk</h3>
+                <span class="nick">“Schenka”</span>
               </div>
             </div>
           </li>
           <li class="tl-row">
-            <span class="tl-year">2005</span>
+            <span class="tl-year">2018</span>
             <div class="tl-people">
               <div class="tl-person">
                 <h3>Justin Valley</h3>
                 <span class="nick">“JV”</span>
+              </div>
+              <div class="tl-person">
+                <h3>James Boyer</h3>
+                <span class="nick">“Jimbo”</span>
+              </div>
+            </div>
+          </li>
+          <li class="tl-row">
+            <span class="tl-year">2017</span>
+            <div class="tl-people">
+              <div class="tl-person">
+                <h3>Scott Nichols</h3>
+                <span class="nick">“Scottie”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Robert Bitmead</h3>
+                <span class="nick">“Bobby”</span>
+              </div>
+            </div>
+          </li>
+          <li class="tl-row">
+            <span class="tl-year">2014</span>
+            <div class="tl-people">
+              <div class="tl-person">
+                <h3>Brandon Blankenship</h3>
+                <span class="nick">“Brando”</span>
+              </div>
+            </div>
+          </li>
+          <li class="tl-row">
+            <span class="tl-year tl-year-tbc">Year TBC</span>
+            <div class="tl-people">
+              <div class="tl-person">
+                <h3>Brett Ulman</h3>
+                <span class="nick">“Viking”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Robert Liwanag</h3>
+                <span class="nick">“Sleepy”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Bill Dusting</h3>
+              </div>
+              <div class="tl-person">
+                <h3>Brendan Macdonald</h3>
+                <span class="nick">“Derf”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Lionel Benoit</h3>
+                <span class="nick">“Gunny”</span>
+              </div>
+              <div class="tl-person">
+                <h3>Howard Battye</h3>
+              </div>
+              <div class="tl-person">
+                <h3>Paul Koch</h3>
+              </div>
+              <div class="tl-person">
+                <h3>Wayne Callis</h3>
               </div>
             </div>
           </li>
@@ -257,11 +373,20 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         <h2>Start your own <span class="hl">Lions story</span></h2>
         <p>Training starts back up in March/April, Tuesdays and Thursdays at Nobel Athletic Area. First-timers welcome.</p>
         <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
-        <a class="link-cta on-dark" href="board.html">Meet the board <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+        <a class="link-cta on-dark" href="about.html">Learn more <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="media"><img src="images/team-lineup.jpg" alt="Lions players lined up arm in arm"></figure>
+      <figure class="media compare" data-compare>
+        <div class="cmp-in">
+          <img class="cmp-a" src="images/team-nationals-white.jpg" alt="The Lions team photo at Nationals" style="object-position:50% 45%">
+          <img class="cmp-b" src="images/social-costume.jpg" alt="Lions members in costume at a club party" style="object-position:50% 55%">
+          <span class="cmp-line"></span>
+          <span class="cmp-tag a">The team</span><span class="cmp-tag b">The socials</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the team photo and the socials photo">
+          <span class="cmp-knob" aria-hidden="true">⇆</span>
+        </div>
+      </figure>
     </div>
   </section>
 </main>
@@ -274,7 +399,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="schedule.html">Schedule</a>
-      <a href="board.html">Board Members</a>
+      <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
       <a href="contact.html">Contact</a>
