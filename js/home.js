@@ -79,7 +79,38 @@
 
   // ---------- Hero photo reel: starts slow, speeds up, slows down, settles on the last photo ----------
   // Each entry: [file in images/marquee/ without .jpg, phone focal x %, y %, desktop focal x %, y %]. Keep faces inside the frame. The last one is where it stops.
-  var REEL = [["2026-team-photo-white", 50, 30, 50, 30], ["women-tackle", 72, 20, 50, 20], ["2021-warmup-run", 53, 44, 53, 41], ["women-handball", 50, 25, 50, 25], ["2019-postgame-mob", 45, 55, 50, 55], ["women-kick-2", 39, 30, 50, 30], ["2025-baltvssd-15", 65, 30, 55, 30], ["jl-extrassandiego-1-2", 50, 35, 50, 35], ["women-handshake", 50, 30, 50, 30], ["2026-fist-pump", 47, 40, 47, 40], ["women-tackle-2", 50, 30, 50, 30], ["2025-baltvssd-26", 25, 10, 50, 10], ["women-mark", 48, 22, 48, 19], ["site-walkout", 43, 49, 56, 49], ["2026-women-celebrate", 42, 40, 42, 40], ["2026-run-yellow-ball", 60, 30, 60, 30], ["women-kick-smother", 38, 20, 50, 20], ["2025-10ausvsd", 30, 30, 35, 30], ["2021-ruck-leap", 11, 24, 11, 24], ["2026-black-high-five", 52, 35, 52, 35], ["2026-leap-contest", 40, 20, 40, 20], ["2025-baltvssd-6", 75, 30, 60, 30], ["women-break-tackle", 50, 30, 50, 30], ["2025-sdvssea-20", 59, 34, 50, 30], ["2026-huddle-women", 50, 35, 50, 35], ["2025-dc-eagles-12", 64, 25, 50, 20], ["2025-4ausvsd", 60, 25, 50, 25], ["2025-baltvssd-30", 50, 25, 50, 25], ["2021-lineup", 45, 30, 50, 30], ["2025-2ausvsd", 45, 15, 50, 20]];
+  var REEL = [
+    ["2026-team-photo-white", 50, 30, 50, 30],
+    ["women-tackle", 72, 20, 50, 20],
+    ["2021-warmup-run", 53, 44, 53, 41],
+    ["women-handball", 50, 25, 50, 25],
+    ["2019-postgame-mob", 45, 55, 50, 55],
+    ["women-kick-2", 39, 30, 50, 30],
+    ["2025-baltvssd-15", 65, 30, 55, 30],
+    ["jl-extrassandiego-1-2", 50, 35, 50, 35],
+    ["women-handshake", 50, 30, 50, 30],
+    ["2026-fist-pump", 47, 40, 47, 40],
+    ["women-tackle-2", 50, 30, 50, 30],
+    ["2025-baltvssd-26", 25, 10, 50, 10],
+    ["site-walkout", 43, 49, 56, 49],
+    ["2026-women-celebrate", 42, 40, 42, 40],
+    ["2026-run-yellow-ball", 60, 30, 60, 30],
+    ["2025-10ausvsd", 30, 30, 35, 30],
+    ["2021-ruck-leap", 11, 24, 11, 24],
+    ["2026-black-high-five", 52, 35, 52, 35],
+    ["2026-leap-contest", 40, 20, 40, 20],
+    ["2025-baltvssd-6", 75, 30, 60, 30],
+    ["women-break-tackle", 50, 30, 50, 30],
+    ["2025-sdvssea-20", 59, 34, 50, 30],
+    ["2026-huddle-women", 50, 35, 50, 35],
+    ["women-mark", 48, 22, 48, 19],
+    ["2025-dc-eagles-12", 64, 25, 50, 20],
+    ["2025-4ausvsd", 60, 25, 50, 25],
+    ["2025-baltvssd-30", 50, 25, 50, 25],
+    ["women-kick-smother", 38, 20, 50, 20],
+    ["2021-lineup", 45, 30, 50, 30],
+    ["2025-2ausvsd", 45, 15, 50, 20]
+  ];
   var media = hero && !hero.classList.contains('has-video') ? hero.querySelector('.hero-media') : null;
   if (media) {
     var hdr = document.querySelector('header.site');
