@@ -8,6 +8,7 @@
     var iconClose = btn.querySelector('.icon-close');
     var setMenu = function (open) {
       menu.hidden = !open;
+      var h = btn.closest('header'); if (h) h.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       if (iconOpen) iconOpen.style.display = open ? 'none' : '';
@@ -17,6 +18,16 @@
     btn.addEventListener('click', function () { setMenu(menu.hidden); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 1100) setMenu(false); });
+  }
+
+  // Sticky nav over the hero: goes solid once you scroll, and tells the page how tall it is
+  var head = document.querySelector('header.site');
+  if (head) {
+    var fit = function () { document.documentElement.style.setProperty('--hdr', head.offsetHeight + 'px'); };
+    var solid = function () { head.classList.toggle('scrolled', window.scrollY > 24); };
+    fit(); solid();
+    window.addEventListener('resize', fit);
+    window.addEventListener('scroll', solid, { passive: true });
   }
 
   // Schedule filter (All / Games / Socials)

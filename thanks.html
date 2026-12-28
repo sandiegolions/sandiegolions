@@ -43,12 +43,15 @@ nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3p
 .mobile-menu{display:none}
 
 /* Buttons */
-.btn{display:inline-block; text-decoration:none; font-family:inherit; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap; cursor:pointer}
-.btn-sm{padding:13px 20px; font-size:0.8rem}
-.btn-maroon{background:var(--maroon-600); color:#FFFFFF}
-.btn-maroon:hover{background:var(--maroon-700)}
-.btn-primary{background:var(--yellow-500); color:var(--charcoal)}
-.btn-primary:hover{background:var(--yellow-600)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-family:inherit; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; min-height:48px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap; cursor:pointer; transition:background-color .15s, border-color .15s}
+.btn-sm{padding:12px 20px; min-height:44px; font-size:0.8rem}
+/* Two CTA styles, same on every page. Primary: yellow fill. Secondary: outline, maroon on light backgrounds, white on dark (add on-dark). */
+.btn-primary{background:var(--yellow-500); border-color:var(--yellow-500); color:var(--charcoal)}
+.btn-primary:hover{background:var(--yellow-600); border-color:var(--yellow-600)}
+.btn-ghost{background:transparent; border-color:var(--maroon-600); color:var(--maroon-600)}
+.btn-ghost:hover{background:var(--maroon-50)}
+.btn-ghost.on-dark{background:transparent; border-color:#FFFFFF; color:#FFFFFF}
+.btn-ghost.on-dark:hover{background:rgba(255,255,255,0.12)}
 .btn:focus-visible{outline:2px solid var(--maroon-600); outline-offset:2px}
 .link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--yellow-500); border-bottom:3px solid var(--yellow-500); padding-bottom:3px; overflow-wrap:anywhere}
 
@@ -133,6 +136,35 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
 .media img{max-height:min(60vh,480px)}
 .hero .media img, .hero-visual .media img{max-height:min(58vh,460px)}
 
+
+/* Module text colours: light bands = maroon tag, dark title, maroon highlight. Dark bands = yellow tag, white title, yellow highlight. */
+main h1 .hl, main h2 .hl{color:var(--maroon-600)}
+main .cta-module .eyebrow{color:var(--yellow-500) !important}
+main .cta-module h2{color:#FFFFFF}
+main .cta-module h2 .hl, main .cta-module h2 .accent{color:var(--yellow-500)}
+
+/* Page title: same size as the homepage hero title on every page. */
+.page-hero h1{font-size:clamp(2.2rem,2.9vw,3.2rem) !important; line-height:0.92}
+@media (min-width:761px){ .page-hero h1{font-size:calc((clamp(340px,28vw,460px) - 24px) * 0.175) !important} }
+
+/* Module titles: one size everywhere. Secondary CTAs are underlined links. */
+main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
+.link-cta.on-dark{color:#FFFFFF !important}
+
+/* CTA hovers: primary lifts with a shine; secondary redraws its underline and nudges the arrow. */
+.btn{position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
+.btn-primary::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%); transform:skewX(-20deg); pointer-events:none}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 22px -8px rgba(247,188,60,.75)}
+.btn-primary:hover::after{animation:btnShine .6s ease}
+.btn-primary:active{transform:translateY(0); box-shadow:none}
+@keyframes btnShine{from{left:-60%}to{left:120%}}
+.link-cta{border-bottom:0 !important; padding-bottom:6px; background:linear-gradient(var(--yellow-500),var(--yellow-500)) left bottom / 100% 3px no-repeat}
+.link-cta .arr{display:inline-block; transition:transform .25s ease}
+.link-cta:hover{animation:lineRedraw .5s ease}
+.link-cta:hover .arr{transform:translateX(6px); animation:arrNudge .5s ease .45s 1}
+@keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
+@keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
 </style>
 </head>
 <body>
@@ -151,7 +183,7 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-maroon btn-sm" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary btn-sm" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -164,7 +196,7 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
       <a class="menu-link" href="contact.html" aria-current="page">Contact</a>
-      <a class="btn btn-maroon" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
+      <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com">Join the Lions</a>
     </nav>
 </header>
 
@@ -173,7 +205,7 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
     <div class="wrap hero-split">
       <div>
       <p class="eyebrow">Contact</p>
-      <h1>Interested in getting involved with <span class="accent">the Lions?</span></h1>
+      <h1>Get involved with <span class="accent">the Lions</span></h1>
       <div class="rule"></div>
       <p class="lead">Fill out the contact form and introduce yourself!</p>
       <p>The Lions are looking for new players, co-ed league players, and social members.</p>

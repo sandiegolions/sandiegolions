@@ -19,4 +19,3 @@ If a stop hook asks to commit or push uncommitted changes while a preview is awa
 
 - Never put real people's phone numbers, personal emails or other private contact details in the repo.
 - Never put passwords, API keys or tokens in the repo or in chats.
-- Never use photos that show children.

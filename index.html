@@ -46,20 +46,19 @@ nav.links a{font-size:0.85rem; text-transform:uppercase; letter-spacing:0.07em; 
 nav.links a::after{content:""; position:absolute; left:0; right:100%; bottom:0; height:3px; background:var(--yellow-500); transition:right .18s ease}
 nav.links a:hover::after, nav.links a:focus-visible::after{right:0}
 .nav-actions{display:flex; align-items:center; gap:12px}
-.menu-btn{display:none; width:44px; height:44px; align-items:center; justify-content:center; padding:0; background:transparent; color:inherit; border:2px solid currentColor; border-radius:var(--r-btn); cursor:pointer}
+.menu-btn{display:none; width:44px; height:44px; align-items:center; justify-content:center; padding:0; background:transparent; color:inherit; border:0; border-radius:var(--r-btn); cursor:pointer}
 .menu-btn svg{width:22px; height:22px}
 .mobile-menu{display:none}
 
 /* Buttons: squared */
-.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; min-height:48px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap; cursor:pointer}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; font-family:inherit; font-weight:800; font-size:0.85rem; line-height:1.2; text-transform:uppercase; letter-spacing:0.05em; padding:15px 28px; min-height:48px; border-radius:var(--r-btn); border:2px solid transparent; white-space:nowrap; cursor:pointer; transition:background-color .15s, border-color .15s}
 .btn-sm{padding:12px 20px; min-height:44px; font-size:0.8rem}
-.btn-maroon{background:var(--maroon-600); color:#FFFFFF}
-.btn-maroon:hover{background:var(--maroon-700)}
-.btn-primary{background:var(--yellow-500); color:var(--charcoal)}
-.btn-primary:hover{background:var(--yellow-600)}
+/* Two CTA styles, same on every page. Primary: yellow fill. Secondary: outline, maroon on light backgrounds, white on dark (add on-dark). */
+.btn-primary{background:var(--yellow-500); border-color:var(--yellow-500); color:var(--charcoal)}
+.btn-primary:hover{background:var(--yellow-600); border-color:var(--yellow-600)}
 .btn-ghost{background:transparent; border-color:var(--maroon-600); color:var(--maroon-600)}
 .btn-ghost:hover{background:var(--maroon-50)}
-.btn-ghost.on-dark{border-color:rgba(255,255,255,0.7); color:#FFFFFF}
+.btn-ghost.on-dark{background:transparent; border-color:#FFFFFF; color:#FFFFFF}
 .btn-ghost.on-dark:hover{background:rgba(255,255,255,0.12)}
 .btn:focus-visible, a:focus-visible, button:focus-visible{outline:3px solid var(--yellow-500); outline-offset:2px}
 .link-cta{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--maroon-600); border-bottom:3px solid var(--yellow-500); padding-bottom:3px}
@@ -292,7 +291,7 @@ footer.site .wrap{padding-block:var(--sp-7); display:flex; flex-wrap:wrap; gap:v
 .logo-tile{aspect-ratio:3/2; display:flex; align-items:center; justify-content:center; padding:10px; border:2px solid var(--line); border-radius:var(--r-card); text-align:center; font-family:"Anton",sans-serif; text-transform:uppercase; font-size:0.95rem; line-height:1.1}
 @media (max-width:1100px){ .logo-row{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:900px){ .state, .join-grid{grid-template-columns:1fr} .phases{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:24px} .phases::before{display:none} }
-@media (max-width:640px){ .hero-v{min-height:760px} .hero-v .inner{padding-top:120px} .logo-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .logo-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 
 body{background:#0A0807; color:#FFFFFF}
@@ -362,7 +361,8 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
 .vgrid{display:grid; gap:12px}
 .vgrid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
 .vgrid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.vcard{position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:20px; background:#000; color:#FFFFFF}
+.vgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vcard{cursor:pointer; position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:20px; background:#000; color:#FFFFFF}
 .vcard > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 .v-shade{position:absolute; inset:0; background:linear-gradient(0deg, rgba(10,8,7,0.95) 0%, rgba(10,8,7,0.6) 32%, rgba(10,8,7,0) 58%, rgba(10,8,7,0) 82%, rgba(10,8,7,0.45) 100%)}
 .v-count{position:absolute; top:16px; left:16px; z-index:2; font-size:0.72rem; font-weight:800; letter-spacing:0.12em; color:rgba(255,255,255,0.85)}
@@ -390,8 +390,6 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
 .social-v.yellow h2{color:var(--charcoal)}
 .social-v.maroon p{color:var(--maroon-100) !important}
 .social-v.yellow p{color:var(--charcoal) !important; font-weight:500}
-.social-v.yellow .btn-primary{background:var(--charcoal); color:#FFFFFF}
-.social-v.yellow .btn-ghost.on-dark{border-color:var(--charcoal); color:var(--charcoal)}
 
 /* Phone-first */
 @media (max-width:1100px){
@@ -403,14 +401,12 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
   .phases::before{display:block}
 }
 @media (max-width:640px){
-  .hero-v{min-height:844px}
-  .hero-v .inner{padding-top:112px}
   .hero-v h1{font-size:2.5rem}
   .hero-v .cta-row .btn{width:100%}
   .d-band{padding-block:56px}
   .d-head{margin-bottom:var(--sp-4)}
   /* full-screen reels: edge to edge, one per screen */
-  .vgrid.five, .vgrid.four{grid-template-columns:1fr; gap:2px; margin-inline:calc(-1 * clamp(20px,4vw,40px))}
+  .vgrid.five, .vgrid.four, .vgrid.three{grid-template-columns:1fr; gap:2px; margin-inline:calc(-1 * clamp(20px,4vw,40px))}
   .vcard{border-radius:0; aspect-ratio:auto; height:740px}
   .v-txt{padding:24px 20px 32px}
   .v-txt h3, .vgrid.five .v-txt h3{font-size:2.4rem}
@@ -451,6 +447,142 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
 @media (min-width:641px){ .social-v .tagm{right:auto; left:clamp(20px,5vw,80px); top:399px} }
 .visually-hidden{position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
+/* ---- Hero photo reel: copy on black, photos beside it (desktop) or below it (phone). No text over photos. ---- */
+.hero-v{--lm:max(clamp(20px,4vw,56px), calc((100vw - 1120px) / 2)); display:grid; grid-template-columns:calc(var(--lm) + clamp(340px,28vw,460px)) 1fr; height:max(620px,100vh); min-height:0}
+.hero-v h1{max-width:none; font-size:clamp(2.2rem,2.9vw,3.2rem)}
+.hero-v h1 .ln{display:block; white-space:nowrap}
+@media (min-width:761px){.hero-v h1{font-size:calc((clamp(340px,28vw,460px) - 24px) * 0.175); line-height:0.92; max-width:none} .hero-v h1 .ln{display:inline; white-space:normal}}
+.hero-v .inner{grid-column:1; grid-row:1; align-self:center; padding:var(--hdr,88px) 24px 0 var(--lm); margin:0; max-width:none; width:auto; position:relative; z-index:3}
+.hero-media{grid-column:2; grid-row:1; position:relative; overflow:hidden; margin-top:var(--hdr,88px); background:#0A0807}
+.hero-media::before{content:""; position:absolute; inset:0 auto 0 0; width:22%; z-index:2; background:linear-gradient(90deg,#0A0807,rgba(10,8,7,0)); pointer-events:none}
+.hero-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--dx,50%) var(--dy,30%); transform-origin:var(--dx,50%) var(--dy,30%); opacity:0}
+.hero-media img.on{opacity:1; animation:hpush var(--d,400ms) linear forwards}
+.hero-media img.settled{animation-duration:9s}
+.hero-media .flash{position:absolute; inset:0; background:#fff; opacity:0; z-index:1; pointer-events:none}
+.hero-media .flash.go{animation:hflash 120ms ease-out}
+@keyframes hpush{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes hflash{from{opacity:.3}to{opacity:0}}
+.is-paused .hero-media img{animation-play-state:paused}
+.hero-v .icons-ctrl{z-index:4}
+.hero-v.has-video .hero-media{display:none}
+@media (max-width:760px){
+  .hero-v{grid-template-columns:1fr; grid-template-rows:auto auto; height:auto; min-height:0; padding-top:var(--hdr,72px)}
+  .hero-v .inner{grid-column:1; grid-row:2; padding:8px 20px 36px}
+  .hero-v p.lead{display:none}
+  .hero-v h1 .ln{white-space:normal}
+  .hero-v .cta-row{margin-top:var(--sp-4)}
+  .hero-media{grid-column:1; grid-row:1; margin-top:0; height:min(108vw,460px)}
+  .hero-media::before{display:none}
+  .hero-v .icons-ctrl{top:calc(var(--hdr,72px) + min(108vw,460px) - 64px); bottom:auto}
+  .hero-media::after{content:""; position:absolute; inset:auto 0 0 0; height:56px; z-index:2; background:linear-gradient(0deg,#0A0807,rgba(10,8,7,0)); pointer-events:none}
+  .hero-media img{object-position:var(--mx,50%) var(--my,30%); transform-origin:var(--mx,50%) var(--my,30%)}
+}
+@media (prefers-reduced-motion: reduce){ .hero-media img.on{animation:none} }
+
+/* ---- Sticky nav: stays at the top on every screen size; turns solid once you scroll ---- */
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:var(--hdr,80px)}
+header.site.over{position:fixed; transition:background-color .25s ease, box-shadow .25s ease}
+header.site.over.scrolled, header.site.over.menu-open{background:rgba(14,10,9,0.94); box-shadow:0 1px 0 rgba(255,255,255,0.08); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+header.site.over .mobile-menu{background:#0E0A09; border-top-color:rgba(255,255,255,0.12)}
+header.site.over .mobile-menu a.menu-link{color:#FFFFFF; border-bottom-color:rgba(255,255,255,0.12)}
+.form-card textarea{border-radius:var(--r-btn); border:2px solid #8C7F85; padding:10px 12px; font:inherit; font-weight:400; background:#FFFFFF; color:var(--ink); resize:vertical; min-height:96px}
+.form-card textarea:focus{outline:3px solid var(--yellow-500); outline-offset:1px; border-color:var(--charcoal)}
+.field .opt{font-weight:400; color:var(--ink-soft)}
+
+/* ---- Cards (What is footy, How we play): play one at a time ---- */
+.vcard > img{object-position:var(--dx,50%) var(--dy,50%); transform-origin:var(--dx,50%) var(--dy,40%); will-change:transform}
+.vcard .play-btn{right:6px}
+.vcard .sound-btn{right:52px}
+.play-btn .i-pause{display:none}
+.vcard.playing .play-btn .i-pause{display:block}
+.vcard.playing .play-btn .i-play{display:none}
+.play-btn svg{width:22px; height:22px}
+.v-prog{position:absolute; left:18px; right:18px; bottom:16px; z-index:2; height:4px; border-radius:4px; background:rgba(255,255,255,0.22); overflow:hidden; opacity:0; transition:opacity .2s}
+.v-prog i{display:block; height:100%; width:0; background:#A3365C}
+.vgrid .v-txt{padding-bottom:34px}
+.vcard.active .v-prog{opacity:1}
+.vcard{transition:box-shadow .25s}
+@media (min-width:641px){ .vcard.active{box-shadow:0 0 0 3px var(--yellow-500)} }
+.social-v .collage img{object-position:var(--dx,50%) var(--dy,50%)}
+
+/* ---- Pros break ---- */
+.pros{background:var(--maroon-600); color:#FFFFFF; padding-block:clamp(72px,9vw,120px)}
+.pros-grid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(24px,4vw,56px); align-items:center}
+.pros .eyebrow{color:var(--yellow-500) !important}
+.pros h2{font-size:clamp(2.2rem,4.4vw,3.4rem); color:#FFFFFF}
+.pros p.lead{font-size:1.1rem; color:var(--maroon-100) !important; margin:var(--sp-3) 0 var(--sp-5)}
+.pros .link-cta{color:#FFFFFF !important}
+.pros-vid{position:relative; display:block; width:100%; aspect-ratio:16/9; padding:0; border:0; border-radius:var(--r-module); overflow:hidden; background:linear-gradient(135deg,#0E0A09,var(--maroon-900)); cursor:pointer; box-shadow:0 18px 40px rgba(0,0,0,0.35)}
+.pros-vid img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s ease}
+.pros-vid:hover img{transform:scale(1.03)}
+.pros-vid iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.pros-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:84px; height:84px; border-radius:999px; background:var(--yellow-500); color:var(--charcoal) !important; color:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 20px rgba(0,0,0,0.35)}
+.pros-play svg{width:34px; height:34px; margin-left:5px}
+.pros-tag{position:absolute; left:16px; bottom:16px; background:rgba(14,10,9,0.85); color:#FFFFFF; font-weight:800; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; padding:6px 10px; border-radius:4px}
+.pros-vid.on .pros-play, .pros-vid.on .pros-tag, .pros-vid.on img{display:none}
+
+@media (max-width:640px){
+  .pros-grid{grid-template-columns:1fr}
+  .pros-vid{order:-1}
+  /* Reels-style: each card fills the screen below the nav, allowing for the browser's toolbars */
+  html{scroll-snap-type:y proximity}
+  .vcard{height:calc(100vh - var(--hdr,72px)); height:calc(100svh - var(--hdr,72px)); scroll-snap-align:start; scroll-margin-top:var(--hdr,72px)}
+  .vcard > img{object-position:var(--mx,50%) var(--my,50%); transform-origin:var(--mx,50%) var(--my,40%)}
+  .v-prog{left:20px; right:20px; bottom:20px}
+  .vgrid .v-txt{padding-bottom:44px}
+  .social-v .collage img{object-position:var(--mx,50%) var(--my,50%)}
+}
+
+/* Module text colours: one rule per background. Tag = yellow, title = white with a yellow highlight, body = soft white (black bands) or soft pink (maroon bands). */
+main .eyebrow{color:var(--yellow-500) !important}
+main h1, main h2{color:#FFFFFF}
+main h1 .hl, main h2 .hl{color:var(--yellow-500)}
+main .d-band p:not(.eyebrow):not(.bring-title), main .hero-v .lead, main .sponsors-band p:not(.eyebrow){color:rgba(255,255,255,0.78) !important}
+main .pros p:not(.eyebrow), main .join-x > .wrap > div > p:not(.eyebrow), main .social-v.maroon p{color:var(--maroon-100) !important}
+.vcard.multi > img{opacity:0; transition:opacity .6s ease; transform:none !important}
+.vcard.multi > img.on{opacity:1}
+
+/* Module titles: one size everywhere. Secondary CTAs are underlined links. */
+main section h2, main section h2.join-h{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
+.d-cta{margin-top:var(--sp-5)}
+.link-cta.on-dark{color:#FFFFFF !important}
+@media (max-width:640px){ .cta-row .link-cta{padding-block:10px 3px} }
+
+/* CTA hovers: primary lifts with a shine; secondary redraws its underline and nudges the arrow. */
+.btn{position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
+.btn-primary::after{content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%); transform:skewX(-20deg); pointer-events:none}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 10px 22px -8px rgba(247,188,60,.75)}
+.btn-primary:hover::after{animation:btnShine .6s ease}
+.btn-primary:active{transform:translateY(0); box-shadow:none}
+@keyframes btnShine{from{left:-60%}to{left:120%}}
+.link-cta{border-bottom:0 !important; padding-bottom:6px; background:linear-gradient(var(--yellow-500),var(--yellow-500)) left bottom / 100% 3px no-repeat}
+.link-cta .arr{display:inline-block; transition:transform .25s ease}
+.link-cta:hover{animation:lineRedraw .5s ease}
+.link-cta:hover .arr{transform:translateX(6px); animation:arrNudge .5s ease .45s 1}
+@keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
+@keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+
+/* Cards: always one row above phone size, shrinking with the window. How we play cards match What is footy card size. */
+.vgrid.four{grid-template-columns:repeat(4,min(calc((100% - 36px) / 4), 40.5vh)) !important}
+.vgrid.three{grid-template-columns:repeat(3,min(calc((100% - 36px) / 4), 40.5vh)) !important}
+.vcard{container-type:inline-size}
+.v-txt h3, .vgrid.five .v-txt h3{font-size:clamp(1rem,10.5cqi,1.6rem)}
+.v-txt p{font-size:clamp(0.68rem,5.2cqi,0.88rem)}
+.v-txt{padding:clamp(10px,6.5cqi,18px)}
+@media (max-width:640px){
+  .vgrid.four, .vgrid.three{grid-template-columns:1fr !important}
+  .v-txt h3, .vgrid.five .v-txt h3{font-size:2.4rem}
+  .v-txt p{font-size:0.88rem}
+  .v-txt{padding:18px}
+}
+/* Sub copy: one size everywhere (the socials size). Footy and play break where the pros copy does. */
+main section p.lead, main .social-v p, main .join-x > .wrap > div > p:not(.eyebrow), main .pros p.lead{font-size:1rem !important}
+main .d-head p.lead, main .pros p.lead{max-width:440px}
+
+/* Socials: 3 photos across on every screen size */
+.social-v .collage{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
 </style>
 </head>
 <body>
@@ -470,7 +602,7 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-maroon btn-sm" href="#join">Join the Lions</a>
+      <a class="btn btn-primary btn-sm" href="#join">Join the Lions</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" style="display:none"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -483,26 +615,25 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
       <a class="menu-link" href="contact.html">Contact</a>
-    <a class="btn btn-maroon" href="#join">Join the Lions</a>
+    <a class="btn btn-primary" href="#join">Join the Lions</a>
   </nav>
 </header>
 
 <main id="main">
-  <!-- Hero: set data-video to a landscape MP4 (e.g. images/hero.mp4) to replace the photo crossfade with video. -->
-  <section class="hero-v" id="hero" data-video="" data-poster="images/game-onfield.jpg">
-    <div class="reel" aria-hidden="true">
-      <img src="images/game-onfield.jpg" alt="">
-      <img src="images/walkout.jpg" alt="">
-      <img src="images/hero-team-nationals.jpg" alt="">
+  <!-- Hero: photo reel. Photos live in images/marquee/; the list (order, phone focal point) is in js/home.js.
+       Set data-video to a landscape MP4 to replace the reel with video. -->
+  <section class="hero-v" id="hero" data-video="" data-poster="images/marquee/2025-2ausvsd.jpg">
+    <div class="hero-media" aria-hidden="true">
+      <img class="on settled" src="images/marquee/2025-2ausvsd.jpg" alt="" style="--mx:45%;--my:15%;--dx:50%;--dy:20%">
     </div>
-    <div class="fade-tl"></div>
     <div class="wrap inner">
       <p class="eyebrow">AUSTRALIAN FOOTBALL</p>
-      <h1>The fastest game you’ve never <span class="accent">played.</span></h1>
-      <p class="lead">Kick, catch, run, tackle. No offside and no experience needed. We’ll teach you the rest.</p>
+      <h1><span class="ln">The fastest game</span> <span class="ln"><span class="hl">you’ve never played</span></span></h1>
+      <p class="lead">Kick, catch, run, tackle. We’ll teach you the rest.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#join">Reach out</a>
-        <a class="btn btn-ghost on-dark" href="#footy">What is footy?</a>
+        <!-- Learn more: point this at the about page once it exists. -->
+        <a class="link-cta on-dark" href="#footy">Learn more <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="icons-ctrl">
@@ -515,112 +646,192 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
     <div class="wrap">
       <div class="d-head">
         <p class="eyebrow">What is footy?</p>
-        <h2>5 skills you need to know.</h2>
+        <h2>4 skills you <span class="hl">need to know</span></h2>
+        <p class="lead">You’ll also need to learn to bounce, but we’ll teach you that.</p>
+        <div class="cta-row d-cta">
+          <a class="btn btn-primary" href="#join">Reach out</a>
+          <!-- Learn more: point this at the about page once it exists. -->
+          <a class="link-cta on-dark" href="#pros-h">Learn more <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="vgrid five" role="list" data-yt="u_SqfNNfhmM">
+      <div class="vgrid four" role="list" data-yt="u_SqfNNfhmM">
         <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-start="" data-end="">
-          <img src="images/game-onfield.jpg" alt="" loading="lazy">
+        <article class="vcard multi" role="listitem" data-start="" data-end="">
+          <img class="on" src="images/skills/kick-01.jpg" alt="Lions players kicking" loading="lazy" style="--mx:72%;--my:52%;--dx:72%;--dy:52%">
+          <img src="images/skills/kick-02.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:32%;--dy:26%">
+          <img src="images/skills/kick-03.jpg" alt="" loading="lazy" style="--mx:47%;--my:54%;--dx:47%;--dy:54%">
+          <img src="images/skills/kick-04.jpg" alt="" loading="lazy" style="--mx:50%;--my:20%;--dx:50%;--dy:20%">
+          <img src="images/skills/kick-05.jpg" alt="" loading="lazy" style="--mx:12%;--my:40%;--dx:12%;--dy:40%">
+          <img src="images/skills/kick-06.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/kick-07.jpg" alt="" loading="lazy" style="--mx:43%;--my:35%;--dx:43%;--dy:35%">
+          <img src="images/skills/kick-08.jpg" alt="" loading="lazy" style="--mx:55%;--my:36%;--dx:55%;--dy:36%">
+          <img src="images/skills/kick-09.jpg" alt="" loading="lazy" style="--mx:61%;--my:33%;--dx:61%;--dy:33%">
+          <img src="images/skills/kick-10.jpg" alt="" loading="lazy" style="--mx:28%;--my:45%;--dx:28%;--dy:45%">
           <div class="v-shade"></div>
-          <span class="v-count">01 / 05</span>
+          <span class="v-count">01 / 04</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">01</span><h3>Kick</h3><p>Drop punt it. Through the big posts is a goal: 6 points.</p></div>
+          <div class="v-txt"><span class="lv-n">01</span><h3>Kick</h3><p>Kick to pass or score through the big sticks!</p></div>
         </article>
         <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-start="" data-end="">
-          <img src="images/training-huddle.jpg" alt="" loading="lazy">
+        <article class="vcard multi" role="listitem" data-start="" data-end="">
+          <img class="on" src="images/skills/handball-01.jpg" alt="Lions players handballing" loading="lazy" style="--mx:23%;--my:33%;--dx:23%;--dy:33%">
+          <img src="images/skills/handball-02.jpg" alt="" loading="lazy" style="--mx:56%;--my:46%;--dx:56%;--dy:46%">
+          <img src="images/skills/handball-03.jpg" alt="" loading="lazy" style="--mx:63%;--my:35%;--dx:63%;--dy:35%">
+          <img src="images/skills/handball-04.jpg" alt="" loading="lazy" style="--mx:72%;--my:51%;--dx:72%;--dy:51%">
+          <img src="images/skills/handball-05.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/handball-06.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/handball-07.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/handball-08.jpg" alt="" loading="lazy" style="--mx:42%;--my:39%;--dx:42%;--dy:39%">
+          <img src="images/skills/handball-09.jpg" alt="" loading="lazy" style="--mx:56%;--my:49%;--dx:56%;--dy:49%">
+          <img src="images/skills/handball-10.jpg" alt="" loading="lazy" style="--mx:18%;--my:35%;--dx:18%;--dy:35%">
           <div class="v-shade"></div>
-          <span class="v-count">02 / 05</span>
+          <span class="v-count">02 / 04</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
           <div class="v-txt"><span class="lv-n">02</span><h3>Handball</h3><p>Punch it off a flat hand. No throwing.</p></div>
         </article>
         <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-start="" data-end="">
-          <img src="images/walkout.jpg" alt="" loading="lazy">
+        <article class="vcard multi" role="listitem" data-start="" data-end="">
+          <img class="on" src="images/skills/mark-01.jpg" alt="Lions players taking a mark" loading="lazy" style="--mx:40%;--my:45%;--dx:40%;--dy:45%">
+          <img src="images/skills/mark-02.jpg" alt="" loading="lazy" style="--mx:50%;--my:15%;--dx:50%;--dy:15%">
+          <img src="images/skills/mark-03.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/mark-04.jpg" alt="" loading="lazy" style="--mx:40%;--my:20%;--dx:40%;--dy:20%">
+          <img src="images/skills/mark-05.jpg" alt="" loading="lazy" style="--mx:65%;--my:45%;--dx:65%;--dy:45%">
+          <img src="images/skills/mark-06.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/mark-07.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/mark-08.jpg" alt="" loading="lazy" style="--mx:50%;--my:5%;--dx:50%;--dy:5%">
+          <img src="images/skills/mark-09.jpg" alt="" loading="lazy" style="--mx:50%;--my:45%;--dx:50%;--dy:45%">
+          <img src="images/skills/mark-10.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
           <div class="v-shade"></div>
-          <span class="v-count">03 / 05</span>
+          <span class="v-count">03 / 04</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
           <div class="v-txt"><span class="lv-n">03</span><h3>Mark</h3><p>Catch a kick that travels 15 metres: free kick.</p></div>
         </article>
         <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-start="" data-end="">
-          <img src="images/team-lineup.jpg" alt="" loading="lazy">
+        <article class="vcard multi" role="listitem" data-start="" data-end="">
+          <img class="on" src="images/skills/tackle-01.jpg" alt="Lions players tackling" loading="lazy" style="--mx:55%;--my:34%;--dx:55%;--dy:34%">
+          <img src="images/skills/tackle-02.jpg" alt="" loading="lazy" style="--mx:45%;--my:32%;--dx:45%;--dy:32%">
+          <img src="images/skills/tackle-03.jpg" alt="" loading="lazy" style="--mx:55%;--my:30%;--dx:55%;--dy:30%">
+          <img src="images/skills/tackle-04.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/tackle-05.jpg" alt="" loading="lazy" style="--mx:62%;--my:49%;--dx:62%;--dy:49%">
+          <img src="images/skills/tackle-06.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/skills/tackle-07.jpg" alt="" loading="lazy" style="--mx:48%;--my:45%;--dx:48%;--dy:45%">
+          <img src="images/skills/tackle-08.jpg" alt="" loading="lazy" style="--mx:55%;--my:45%;--dx:55%;--dy:45%">
+          <img src="images/skills/tackle-09.jpg" alt="" loading="lazy" style="--mx:43%;--my:55%;--dx:43%;--dy:55%">
+          <img src="images/skills/tackle-10.jpg" alt="" loading="lazy" style="--mx:59%;--my:20%;--dx:59%;--dy:20%">
           <div class="v-shade"></div>
-          <span class="v-count">04 / 05</span>
+          <span class="v-count">04 / 04</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">04</span><h3>Bounce</h3><p>Running with it? Bounce it every 15 metres.</p></div>
-        </article>
-        <!-- Skill clip: set data-start / data-end (seconds, or m:ss) to play that part of the AFL explainer. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-start="" data-end="">
-          <img src="images/hero-team-nationals.jpg" alt="" loading="lazy">
-          <div class="v-shade"></div>
-          <span class="v-count">05 / 05</span>
-          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">05</span><h3>Tackle</h3><p>Wrap them up between the shoulders and knees.</p></div>
+          <div class="v-txt"><span class="lv-n">04</span><h3>Tackle</h3><p>Wrap them up between the shoulders and knees.</p></div>
         </article>
       </div>
-      <div class="under-link"><a class="link-cta" href="https://youtu.be/u_SqfNNfhmM">Watch the full explainer →</a></div>
     </div>
   </section>
 
-  <section class="d-band" id="play" style="padding-top: 0">
+
+  <!-- Pros break: a short AFL explainer that only loads from YouTube when someone presses play. -->
+  <section class="pros" aria-labelledby="pros-h">
+    <div class="wrap pros-grid">
+      <div class="pros-txt">
+        <p class="eyebrow">See it done properly</p>
+        <h2 id="pros-h">Learn from <span class="hl">the pros</span></h2>
+        <p class="lead">In Australia it’s the biggest sport going. 100,000 fans at the MCG on Grand Final day. Watch how they do it, then come and have a go yourself.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#join">Reach out</a>
+          <a class="link-cta on-dark" href="https://www.youtube.com/@AFL" rel="noopener">More AFL highlights <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <button class="pros-vid" type="button" data-yt-id="u_SqfNNfhmM" aria-label="Play the AFL explainer video">
+        <img src="https://i.ytimg.com/vi/u_SqfNNfhmM/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+        <span class="pros-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg></span>
+        <span class="pros-tag">How Aussie rules works</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="d-band" id="play">
     <div class="wrap">
       <div class="d-head">
         <p class="eyebrow">How we play</p>
-        <h2>We’re not pros. We play for fun.</h2>
-        <p class="lead">Four types of game play. Start at Scratchys and see how far you want to take it.</p>
+        <h2>We’re not pros <br>We play <span class="hl">for fun</span></h2>
+        <p class="lead">Three ways to play. Start with Scratchys &amp; Metro and see how far you want to take it.</p>
+        <div class="cta-row d-cta">
+          <a class="btn btn-primary" href="#join">Reach out</a>
+          <a class="link-cta on-dark" href="schedule.html">Full calendar <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
-      <div class="vgrid four" role="list">
-        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/scratchys.mp4. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-video="">
-          <img src="images/training-huddle.jpg" alt="Lions players huddled at training" loading="lazy">
+      <div class="vgrid three" role="list">
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/scratchys-metro.mp4. Leave empty to show the photos. -->
+        <article class="vcard multi" role="listitem" data-video="">
+          <img class="on" src="images/play/metro-01.jpg" alt="Lions players celebrating at training" loading="lazy" style="--mx:42%;--my:40%;--dx:42%;--dy:40%">
+          <img src="images/play/metro-02.jpg" alt="" loading="lazy" style="--mx:52%;--my:35%;--dx:52%;--dy:35%">
+          <img src="images/play/metro-03.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/play/metro-04.jpg" alt="" loading="lazy" style="--mx:63%;--my:50%;--dx:63%;--dy:50%">
+          <img src="images/play/metro-05.jpg" alt="" loading="lazy" style="--mx:75%;--my:50%;--dx:75%;--dy:50%">
+          <img src="images/play/metro-06.jpg" alt="" loading="lazy" style="--mx:45%;--my:40%;--dx:45%;--dy:40%">
+          <img src="images/play/metro-07.jpg" alt="" loading="lazy" style="--mx:51%;--my:47%;--dx:51%;--dy:47%">
+          <img src="images/play/metro-08.jpg" alt="" loading="lazy" style="--mx:94%;--my:38%;--dx:94%;--dy:38%">
+          <img src="images/play/metro-09.jpg" alt="" loading="lazy" style="--mx:52%;--my:42%;--dx:52%;--dy:42%">
+          <img src="images/play/metro-10.jpg" alt="" loading="lazy" style="--mx:76%;--my:32%;--dx:76%;--dy:32%">
           <div class="v-shade"></div>
-          <span class="v-count">01 / 04</span>
+          <span class="v-count">01 / 03</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">01</span><h3>Scratchys</h3><p>Also known as scrimmages in America. During Tuesday and Thursday trainings we split into two teams and play.</p></div>
+          <div class="v-txt"><span class="lv-n">01</span><h3>Scratchys &amp; Metro</h3><p>Scrimmages during training and an intra-club season for bragging rights.</p></div>
         </article>
-        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/metro-league.mp4. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-video="">
-          <img src="images/game-onfield.jpg" alt="Lions players contesting the ball in a game" loading="lazy">
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/tournaments.mp4. Leave empty to show the photos. -->
+        <article class="vcard multi" role="listitem" data-video="">
+          <img class="on" src="images/play/tournaments-01.jpg" alt="Lions players in a tournament game" loading="lazy" style="--mx:67%;--my:31%;--dx:67%;--dy:31%">
+          <img src="images/play/tournaments-02.jpg" alt="" loading="lazy" style="--mx:54%;--my:55%;--dx:54%;--dy:55%">
+          <img src="images/play/tournaments-03.jpg" alt="" loading="lazy" style="--mx:58%;--my:51%;--dx:58%;--dy:51%">
+          <img src="images/play/tournaments-04.jpg" alt="" loading="lazy" style="--mx:44%;--my:44%;--dx:44%;--dy:44%">
+          <img src="images/play/tournaments-05.jpg" alt="" loading="lazy" style="--mx:56%;--my:32%;--dx:56%;--dy:32%">
+          <img src="images/play/tournaments-06.jpg" alt="" loading="lazy" style="--mx:47%;--my:40%;--dx:47%;--dy:40%">
+          <img src="images/play/tournaments-07.jpg" alt="" loading="lazy" style="--mx:50%;--my:35%;--dx:50%;--dy:35%">
+          <img src="images/play/tournaments-08.jpg" alt="" loading="lazy" style="--mx:45%;--my:45%;--dx:45%;--dy:45%">
+          <img src="images/play/tournaments-09.jpg" alt="" loading="lazy" style="--mx:50%;--my:40%;--dx:50%;--dy:40%">
+          <img src="images/play/tournaments-10.jpg" alt="" loading="lazy" style="--mx:57%;--my:45%;--dx:57%;--dy:45%">
           <div class="v-shade"></div>
-          <span class="v-count">02 / 04</span>
+          <span class="v-count">02 / 03</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">02</span><h3>Metro League</h3><p>Jaguars vs Tigers. The Lions split up and play an intra-club season for bragging rights.</p></div>
+          <div class="v-txt"><span class="lv-n">02</span><h3>Tournaments</h3><p>SoCal Cup vs OC and LA, Sun &amp; Surf Cup vs AZ, Rob Dollar Cup, and Western Regionals.</p></div>
         </article>
-        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/tournaments.mp4. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-video="">
-          <img src="images/walkout.jpg" alt="Lions team walking out onto the field" loading="lazy">
+        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/nationals.mp4. Leave empty to show the photos. -->
+        <article class="vcard multi" role="listitem" data-video="">
+          <img class="on" src="images/play/nationals-01.jpg" alt="Lions players at USAFL Nationals" loading="lazy" style="--mx:57%;--my:36%;--dx:57%;--dy:36%">
+          <img src="images/play/nationals-02.jpg" alt="" loading="lazy" style="--mx:59%;--my:61%;--dx:59%;--dy:61%">
+          <img src="images/play/nationals-03.jpg" alt="" loading="lazy" style="--mx:48%;--my:54%;--dx:48%;--dy:54%">
+          <img src="images/play/nationals-04.jpg" alt="" loading="lazy" style="--mx:55%;--my:31%;--dx:55%;--dy:31%">
+          <img src="images/play/nationals-05.jpg" alt="" loading="lazy" style="--mx:29%;--my:50%;--dx:29%;--dy:50%">
+          <img src="images/play/nationals-06.jpg" alt="" loading="lazy" style="--mx:14%;--my:46%;--dx:14%;--dy:46%">
+          <img src="images/play/nationals-07.jpg" alt="" loading="lazy" style="--mx:65%;--my:42%;--dx:65%;--dy:42%">
+          <img src="images/play/nationals-08.jpg" alt="" loading="lazy" style="--mx:59%;--my:40%;--dx:59%;--dy:40%">
+          <img src="images/play/nationals-09.jpg" alt="" loading="lazy" style="--mx:55%;--my:29%;--dx:55%;--dy:29%">
+          <img src="images/play/nationals-10.jpg" alt="" loading="lazy" style="--mx:50%;--my:30%;--dx:50%;--dy:30%">
           <div class="v-shade"></div>
-          <span class="v-count">03 / 04</span>
+          <span class="v-count">03 / 03</span>
+          <button class="icon-btn play-btn" type="button" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg></button><span class="v-prog" aria-hidden="true"><i></i></span>
           <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">03</span><h3>Tournaments</h3><p>Road trips around the West: SoCal Cup vs OC and LA, Sun &amp; Surf Cup vs AZ, and Western Regionals.</p></div>
+          <div class="v-txt"><span class="lv-n">03</span><h3>Nationals</h3><p>The biggest tournament of the year, bringing together 50+ teams from around the US and Canada.</p></div>
         </article>
-        <!-- Reel: set data-video to a portrait (9:16) MP4, e.g. images/reels/nationals.mp4. Leave empty to show the photo. -->
-        <article class="vcard" role="listitem" data-video="">
-          <img src="images/hero-team-nationals.jpg" alt="Lions huddled on the sideline at USAFL Nationals" loading="lazy">
-          <div class="v-shade"></div>
-          <span class="v-count">04 / 04</span>
-          <button class="icon-btn sound-btn" type="button" aria-label="Turn sound on" aria-pressed="false" hidden><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M17 9 l5 6 M22 9 l-5 6"></path></svg><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 h4 l5 -4 v14 l-5 -4 h-4 z"></path><path d="M16 9 a4 4 0 0 1 0 6"></path><path d="M18.5 6.5 a8 8 0 0 1 0 11"></path></svg></button>
-          <div class="v-txt"><span class="lv-n">04</span><h3>Nationals</h3><p>The biggest tournament of the year, bringing together 50+ teams from around the US and Canada.</p></div>
-        </article>
-      </div>
-      <div class="cta-row spaced">
-        <a class="btn btn-primary" href="schedule.html">See the full schedule</a>
-        <a class="btn btn-ghost on-dark" href="#join">Reach out</a>
       </div>
     </div>
   </section>
 
   <section class="social-v maroon" aria-labelledby="socials-h">
-    <div class="collage" aria-label="Photos from Lions socials" role="img"><img class="c1" src="images/social-costume.jpg" alt="" loading="lazy"><img class="c2" src="images/social-cheers.jpg" alt="" loading="lazy"><img class="c3" src="images/social-event.jpg" alt="" loading="lazy"><img class="c4" src="images/lions-group.jpg" alt="" loading="lazy"><img class="c5" src="images/team-lineup.jpg" alt="" loading="lazy"></div>
+    <div class="collage" aria-label="Photos from Lions socials" role="img"><img class="c1" src="images/social-trio.jpg" alt="" loading="lazy" style="--dx:50%;--dy:40%;--mx:16%;--my:49%"><img class="c2" src="images/social-costume.jpg" alt="" loading="lazy" style="--dx:10%;--dy:48%;--mx:48%;--my:56%"><img class="c3" src="images/social-training-team.jpg" alt="" loading="lazy" style="--dx:50%;--dy:50%;--mx:49%;--my:38%"></div>
     <span class="tagm marker">Est. good times, ’97</span>
     <div class="wrap">
-      <h2 id="socials-h">Then there’s the socials.</h2>
+      <h2 id="socials-h">Then there’s<br><span class="hl">the socials</span></h2>
       <div>
-        <p>Half the reason people stay. Australia Day, Pie Day, the Crawfish Boil, the Flip Flop Formal and Grand Final Night.</p>
+        <p>Half the reason people stay is our club events. Australia Day, Pie Day, the Crawfish Boil, the Flip Flop Formal and Grand Final Night, plus much more.</p>
         <div class="cta-row" style="margin-top: 24px">
           <a class="btn btn-primary" href="schedule.html">See upcoming socials</a>
-          <a class="btn btn-ghost on-dark" href="https://www.instagram.com/sandiegolions/" rel="noopener">See more on IG</a>
+          <a class="link-cta on-dark" href="https://www.instagram.com/sandiegolions/" rel="noopener">See more on IG <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -629,7 +840,7 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
   <!-- Where we're at: updates itself by date. Preview a phase with ?season=off, pre, season or nationals. Edit the copy in js/home.js. -->
   <section class="d-band" id="season">
     <div class="wrap">
-      <div class="d-head"><p class="eyebrow">Where we’re at</p><h2 data-season="headline">We’re in the off-season.</h2></div>
+      <div class="d-head"><p class="eyebrow">Where we’re at</p><h2 data-season="headline">We’re in the <span class="hl">off-season</span></h2></div>
       <ol class="phases" aria-label="The Lions year">
         <li class="ph now" data-phase="0"><span class="dot" aria-hidden="true"></span><span class="ph-name">Off-season</span><span class="ph-m">Nov – Feb</span></li>
         <li class="ph" data-phase="1"><span class="dot" aria-hidden="true"></span><span class="ph-name">Pre-season</span><span class="ph-m">March</span></li>
@@ -645,7 +856,7 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
           </div>
           <div class="cta-row">
             <a class="btn btn-primary" href="#join">Reach out</a>
-            <a class="link-cta" href="schedule.html">Full calendar →</a>
+            <a class="link-cta on-dark" href="schedule.html">Full calendar <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="state-bring">
@@ -659,20 +870,20 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
   <section class="join-x on-dark" id="join">
     <div class="wrap join-grid">
       <div>
-        <p class="eyebrow eyebrow-light">Heard enough?</p>
-        <h2 class="join-h">Reach out.</h2>
+        <p class="eyebrow">Heard enough?</p>
+        <h2 class="join-h">Reach out<br>and <span class="hl">join us</span></h2>
         <div class="rule"></div>
-        <p>Tell us a bit about you and a real person from the club gets back to you with the next session, a map pin and who’ll meet you at the gate.</p>
+        <p>Tell us a bit about you and someone from the club will get back to you within a few days.</p>
       </div>
       <div class="form-card">
         <form class="form-card" style="padding: 0" name="reach-out" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" aria-label="Reach out to the Lions">
           <input type="hidden" name="form-name" value="reach-out">
           <p class="visually-hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <label class="field" for="f-name">Name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
-          <label class="field" for="f-contact">Email or phone<input id="f-contact" name="contact" type="text" autocomplete="email" required></label>
-          <label class="field" for="f-sport">What do you play now?<select id="f-sport" name="plays-now"><option>Gym / CrossFit / F45</option><option>Running</option><option>Soccer or rugby</option><option>Basketball or ultimate</option><option>Something else</option><option>Nothing yet</option></select></label>
+          <label class="field" for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="field" for="f-phone"><span>Phone <span class="opt">(optional)</span></span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+          <label class="field" for="f-msg"><span>Message <span class="opt">(optional)</span></span><textarea id="f-msg" name="message" rows="4" placeholder="What do you play now? Any questions?"></textarea></label>
           <button class="btn btn-primary" type="submit">Reach out</button>
-          <p class="form-note">Questions first? <a href="contact.html">Contact us</a>.</p>
         </form>
       </div>
     </div>
@@ -680,8 +891,12 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
 
   <section class="band sponsors-band" id="sponsors">
     <div class="wrap">
-      <div class="sp-head"><div><p class="eyebrow">Our partners</p><h2>Thanks to our sponsors.</h2></div><div class="cta-row"><a class="link-cta" href="sponsors.html">See our sponsors →</a><a class="link-cta" href="sponsors.html">Become a sponsor →</a></div></div>
+      <div class="sp-head"><div><p class="eyebrow">Our partners</p><h2>Thanks to our <span class="hl">sponsors</span></h2></div></div>
       <div class="logo-row"><div class="logo-tile">MVA Design &amp; Supply</div><div class="logo-tile">Fast Times</div><div class="logo-tile">Sun Bum</div><div class="logo-tile">Podium Nutrition</div><div class="logo-tile">Destination Concepts</div><div class="logo-tile">Blenders Eyewear</div></div>
+      <div class="cta-row spaced">
+        <a class="btn btn-primary" href="sponsors.html">Meet our sponsors</a>
+        <a class="link-cta on-dark" href="sponsors.html#become">Become a sponsor <span class="arr" aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 </main>
