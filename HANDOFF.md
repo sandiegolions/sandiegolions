@@ -71,7 +71,6 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 - [ ] Replace the yellow FPO placeholders: club story, Metro league details, women's footy copy.
 - [ ] Add 1–2 Nationals YouTube highlight links.
 - [ ] Add championship years plus 2 celebration photos each for Division 1 and Division 4.
-- [ ] Optional: a board group photo.
 - [ ] Confirm the "Add to calendar" link on the Schedule training card.
 
 **Account safety:**
