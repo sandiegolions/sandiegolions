@@ -223,6 +223,23 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .board-list .role{display:block; font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em; color:var(--maroon-600)}
 .board-list b{display:block; margin-top:6px; font-family:"Anton",sans-serif; font-weight:400; font-size:1.45rem; text-transform:uppercase; letter-spacing:.01em}
 .board{padding-bottom:clamp(56px,7vw,96px)}
+
+.page-hero .cta-row, .about-sec .cta-row{margin-top:var(--sp-6)}
+.group-fpo{aspect-ratio:4/3 !important; max-width:320px}
+/* Photo toss */
+.toss{position:relative; aspect-ratio:5/4; width:100%}
+.toss img{position:absolute; left:50%; top:50%; width:72%; aspect-ratio:4/3; object-fit:cover; background:var(--frame); padding:10px; border-radius:14px; box-shadow:0 18px 32px -14px rgba(0,0,0,.5); opacity:0; transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(1.35); transition:none}
+.toss img.down{opacity:1; transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(1); transition:transform .55s cubic-bezier(.2,.9,.3,1.15), opacity .25s ease}
+.toss img.gone{opacity:0; transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){ .toss img{transition:none !important} }
+/* YouTube */
+.yt{margin:0}
+.yt-poster, .yt iframe{position:relative; display:block; width:100%; aspect-ratio:16/9; border:0; padding:0; border-radius:14px; overflow:hidden; background:var(--charcoal); cursor:pointer}
+.yt-poster img{width:100%; height:100%; object-fit:cover; display:block; opacity:.85; transition:transform .4s ease, opacity .3s}
+.yt-poster:hover img{transform:scale(1.03); opacity:1}
+.yt-poster .play{position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:50%; background:var(--yellow-500); color:var(--charcoal); display:flex; align-items:center; justify-content:center; font-size:1.5rem; padding-left:5px; box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.yt figcaption{margin-top:var(--sp-3); font-family:"Anton",sans-serif; font-size:1.5rem; text-transform:uppercase}
+.yt figcaption .vs{color:var(--maroon-600)}
 </style>
 </head>
 <body>
@@ -238,10 +255,10 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <a href="about.html" aria-current="page">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
-      <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
+      <a class="btn btn-ghost btn-sm nav-shop" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Contact us</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -253,8 +270,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <a class="menu-link" href="about.html" aria-current="page">About</a>
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
-      <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+      <a class="btn btn-ghost" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop</a>
+      <a class="btn btn-primary" href="contact.html">Contact us</a>
     </nav>
 </header>
 
@@ -265,13 +282,13 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <p class="eyebrow">About the Lions</p>
       <h1>More than a <span class="accent">footy club</span></h1>
       <div class="rule"></div>
-      <p class="lead"><span class="fpo">FPO</span> Since 1997, the San Diego Lions have brought Aussie rules to Southern California. A short club story goes here: who we are, who plays, and why people stay.</p>
+      <p class="lead">Since 1997, the San Diego Lions have been bringing Aussie rules to Southern California. We’re Aussies, expats and plenty of locals who’d never seen a footy before their first training. We train hard, travel to Nationals together and never miss a good party. Come down for a kick.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+        <a class="btn btn-primary" href="contact.html">Reach out</a>
         <a class="link-cta" href="schedule.html">See the schedule <span class="arr" aria-hidden="true">→</span></a>
       </div>
       </div>
-      <figure class="media hero-media"><img src="images/hero-team-nationals.jpg" alt="The Lions team at Nationals"></figure>
+      <div class="toss" role="img" aria-label="Lions photos old and new, from games, Nationals and club socials"><img src="images/about/2006-div1-team.jpg" alt="" loading="lazy"><img src="images/marquee/2025-15ausvsd.jpg" alt="" loading="lazy"><img src="images/social-costume.jpg" alt="" loading="lazy"><img src="images/marquee/2019-postgame-mob.jpg" alt="" loading="lazy"><img src="images/training-group.jpg" alt="" loading="lazy"><img src="images/about/2006-div1-huddle.jpg" alt="" loading="lazy"><img src="images/marquee/2026-women-celebrate.jpg" alt="" loading="lazy"><img src="images/social-trio.jpg" alt="" loading="lazy"><img src="images/marquee/2021-lineup.jpg" alt="" loading="lazy"><img src="images/social-cheers.jpg" alt="" loading="lazy"></div>
     </div>
   </section>
 
@@ -280,11 +297,12 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <div>
         <p class="eyebrow">How we play</p>
         <h2>The Metro <span class="accent">league</span></h2>
-        <p class="lead"><span class="fpo">FPO</span> Our intra-club league runs through the season. How teams are picked, when games are played, and what's at stake goes here.</p>
+        <p class="lead">Every year we kick off the season with our own intra-club league. The club splits into two teams, the Jaguars and the Tigers, and plays it out for bragging rights. It’s co-ed, so everyone gets a game, and it’s the best way to learn footy before the travel season.</p>
         <ul class="facts">
-          <li><b>Who</b><span><span class="fpo">FPO</span> Everyone, men and women, all levels</span></li>
-          <li><b>When</b><span><span class="fpo">FPO</span> [Season dates]</span></li>
-          <li><b>Where</b><span><span class="fpo">FPO</span> [Venue]</span></li>
+          <li><b>Teams</b><span>Jaguars vs Tigers</span></li>
+          <li><b>Who</b><span>Everyone: men and women, all levels</span></li>
+          <li><b>When</b><span>Around May – June</span></li>
+          <li><b>Where</b><span>NTC Park, Point Loma</span></li>
         </ul>
       </div>
       <figure class="media"><img src="images/play/metro-03.jpg" alt="Lions players in a Metro game"></figure>
@@ -297,9 +315,9 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <div>
         <p class="eyebrow">Women's footy</p>
         <h2>One club, <span class="accent">co-ed</span></h2>
-        <p class="lead"><span class="fpo">FPO</span> Women train and play Metro alongside the men. At Nationals, our women combine with clubs like Arizona and Sacramento to field a team. More on how to get involved goes here.</p>
+        <p class="lead">Women train and play in our Metro league alongside the men. At Nationals, our women combine with clubs like Arizona and Sacramento to field a team. Reach out and get involved, we’d love to have you.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+          <a class="btn btn-primary" href="contact.html">Reach out</a>
         </div>
       </div>
     </div>
@@ -308,13 +326,19 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
   <section class="about-sec">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Nationals</p>
-        <h2>Game <span class="accent">highlights</span></h2>
-        <p class="lead"><span class="fpo">FPO</span> Pick one or two Nationals games from YouTube.</p>
+        <p class="eyebrow">Tournament play</p>
+        <h2>Nationals <span class="accent">gameplay</span></h2>
+        <p class="lead">The Lions have played in Division 2 at Nationals the last few seasons. Watch a game to get a feel for how we play.</p>
       </div>
       <div class="video-grid">
-        <div class="fpo-box video-fpo"><span class="play" aria-hidden="true">▶</span><span>Nationals highlight 1</span><small>YouTube embed goes here</small></div>
-        <div class="fpo-box video-fpo"><span class="play" aria-hidden="true">▶</span><span>Nationals highlight 2</span><small>YouTube embed goes here</small></div>
+        <figure class="yt">
+          <button class="yt-poster" type="button" data-yt="MHsE6vNXfc0" data-start="2629" aria-label="Play San Diego Lions vs DC Eagles on YouTube"><img src="images/marquee/2025-dc-eagles-12.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button>
+          <figcaption><span class="vs">Lions vs</span> DC Eagles</figcaption>
+        </figure>
+        <figure class="yt">
+          <button class="yt-poster" type="button" data-yt="l3QbCcrqgcM" data-start="2827" aria-label="Play San Diego Lions vs Austin Crows Reserves on YouTube"><img src="images/marquee/2025-4ausvsd.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true">▶</span></button>
+          <figcaption><span class="vs">Lions vs</span> Austin Crows Reserves</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -323,17 +347,17 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Our history</p>
-        <h2>National <span class="accent">champions</span></h2>
-        <p class="lead"><span class="fpo">FPO</span> Four national titles: two in Division 1, one in Division 2 and one in Division 4. Years to confirm.</p>
+        <h2><span class="accent">Premierships</span></h2>
+        <p class="lead">A premiership is what every footy club plays for, and it’s never won by one team on one day. It belongs to everyone who turned up to training, drove to tournaments and backed each other all season. Every Lions flag still gets talked about at the bar.</p>
       </div>
       <!-- CHAMPIONSHIPS: one row per division, two photos each. -->
       <div class="div-list">
         <article class="div-row">
-          <div class="div-head"><span class="yr">Div 1</span><h3>2× national champions</h3><p class="years">[Year] · [Year]</p><p><span class="fpo">FPO</span> A line about the wins.</p></div>
-          <div class="div-photos"><figure class="frame fpo-box"><span class="fpo">FPO</span><span>Celebration photo</span></figure><figure class="frame fpo-box"><span class="fpo">FPO</span><span>Celebration photo</span></figure></div>
+          <div class="div-head"><span class="yr">Div 1</span><h3>2× national champions</h3><p class="years">2001 · 2006</p></div>
+          <div class="div-photos"><figure class="frame"><img src="images/about/2006-div1-huddle.jpg" alt="The 2006 Lions in a post-game huddle"></figure><figure class="frame"><img src="images/about/2006-div1-team.jpg" alt="The 2006 Division 1 premiership team"></figure></div>
         </article>
         <article class="div-row">
-          <div class="div-head"><span class="yr">Div 2</span><h3>National champions</h3><p class="years">2019</p><p><span class="fpo">FPO</span> A line about the win.</p></div>
+          <div class="div-head"><span class="yr">Div 2</span><h3>National champions</h3><p class="years">2019</p><p>The Lions defeated the Baltimore Dockers 4.4.28 to 1.4.10.</p></div>
           <div class="div-photos"><figure class="frame"><img src="images/about/nationals-celebrate-mob.jpg" alt="Lions players celebrating the 2019 Division 2 national title"></figure><figure class="frame"><img src="images/about/nationals-celebrate-hug.jpg" alt="Lions players hugging after the 2019 Division 2 national title"></figure></div>
         </article>
         <article class="div-row">
@@ -411,5 +435,37 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 </footer>
 </div>
 <script src="js/site.js" defer></script>
+<script>
+(function(){
+  // Nationals games: show a Lions photo first, load YouTube only when clicked.
+  document.querySelectorAll('.yt-poster').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+btn.dataset.yt+'?autoplay=1&start='+btn.dataset.start+'&rel=0';
+      f.title=btn.getAttribute('aria-label').replace('Play ','');
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+      btn.replaceWith(f);
+    });
+  });
+  // Hero: photos dropped onto the table one at a time, like prints tossed on a table.
+  var box=document.querySelector('.toss'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('img')); imgs.forEach(function(i){i.loading='eager';});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var k=0, z=1, KEEP=4, shown=[];
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function drop(){
+    var im=imgs[k%imgs.length]; k++;
+    im.classList.remove('down','gone');
+    im.style.setProperty('--x',rnd(-14,14)+'%'); im.style.setProperty('--y',rnd(-12,12)+'%'); im.style.setProperty('--r',rnd(-11,11)+'deg');
+    im.style.zIndex=++z;
+    void im.offsetWidth; im.classList.add('down');
+    shown.push(im);
+    if(shown.length>KEEP){ var old=shown.shift(); old.classList.add('gone'); }
+  }
+  if(reduce){ imgs[0].style.setProperty('--x','0%');imgs[0].style.setProperty('--y','0%');imgs[0].style.setProperty('--r','-2deg');imgs[0].classList.add('down'); return; }
+  for(var i=0;i<3;i++) setTimeout(drop,250+i*450);
+  setInterval(function(){ if(!document.hidden) drop(); },2400);
+})();
+</script>
 </body>
 </html>

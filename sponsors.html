@@ -184,6 +184,14 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 @keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
 @keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+.shop-module{background:var(--yellow-500); color:var(--charcoal); margin-bottom:clamp(24px,3vw,40px)}
+main .shop-module .eyebrow{color:var(--maroon-700) !important}
+main .shop-module h2{color:var(--charcoal)}
+main .shop-module h2 .hl{color:var(--maroon-600)}
+.shop-module p{color:var(--charcoal)}
+.shop-module .btn-primary{background:var(--charcoal); border-color:var(--charcoal); color:#FFFFFF}
+.shop-module .btn-primary:hover{background:var(--maroon-700); border-color:var(--maroon-700)}
+.shop-module .media{transform:rotate(-1.4deg)}
 </style>
 </head>
 <body>
@@ -199,10 +207,10 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html" aria-current="page">Sponsors</a>
-      <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
+      <a class="btn btn-ghost btn-sm nav-shop" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Contact us</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -214,8 +222,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <a class="menu-link" href="about.html">About</a>
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html" aria-current="page">Sponsors</a>
-      <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+      <a class="btn btn-ghost" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop</a>
+      <a class="btn btn-primary" href="contact.html">Contact us</a>
     </nav>
 </header>
 
@@ -229,8 +237,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         <p class="lead">The Lions are a 501(c)3 organization and appreciate all support from the community!</p>
         <p>Sponsorships and donations fund equipment, field permits, umpires, and general operating costs.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#">Donate with PayPal</a>
-          <a class="link-cta" href="mailto:SanDiegoLionsAFC@gmail.com?subject=Sponsoring%20the%20Lions">Become a sponsor <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=SPHHPWH7MBX4L" rel="noopener">Donate with PayPal</a>
+          <a class="link-cta" href="contact.html?interest=sponsor#contact-form">Become a sponsor <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-visual">
@@ -290,15 +298,29 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
     </div>
   </section>
 
+  <section class="cta-module module shop-module">
+    <div class="wrap cta-split">
+      <figure class="media"><img src="images/marquee/2026-team-photo-white.jpg" alt="The Lions squad in club colours"></figure>
+      <div>
+        <p class="eyebrow">Lions shop</p>
+        <h2>Wear the <span class="hl">colours</span></h2>
+        <p>100% of the proceeds from your purchase of Lions merchandise go to supporting the club.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="cta-module module on-dark" id="become">
     <div class="wrap cta-split">
       <div>
         <p class="eyebrow">Become a sponsor</p>
         <h2>Put your name behind <span class="hl">San Diego footy</span></h2>
-        <p>Talk to Paul Fields, our Director of Sponsorships, about partnering with the Lions.</p>
+        <p>Sponsors keep San Diego footy going, from equipment and field permits to getting the team to Nationals. Partner with the Lions and put your brand in front of a club, and a community, that shows up.</p>
         <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:SanDiegoLionsAFC@gmail.com?subject=Sponsoring%20the%20Lions">Email us about sponsoring</a>
-        <a class="link-cta on-dark" href="#">Donate with PayPal <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="contact.html?interest=sponsor#contact-form">Become a sponsor</a>
+        <a class="link-cta on-dark" href="https://www.paypal.com/donate/?hosted_button_id=SPHHPWH7MBX4L" rel="noopener">Donate with PayPal <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="media"><img src="images/community-bbbs-clinic.jpg" alt="Lions x Big Brothers Big Sisters youth clinic"></figure>

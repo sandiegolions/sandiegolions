@@ -240,7 +240,12 @@
       if (p >= 1) {
         card._played = true;
         // Plays through once, then stops. Tap or click a card to watch again.
-        if (phone.matches || cur === cards.length - 1) { stop(); if (!phone.matches) done = true; }
+        if (phone.matches || cur === cards.length - 1) {
+          stop(); if (!phone.matches) done = true;
+          // Settle back on the card's first photo/frame and stay there.
+          card._media.reset(); card._media.progress();
+          card.querySelector('.v-prog i').style.width = '0';
+        }
         else { go(cur + 1, true); }
         return;
       }

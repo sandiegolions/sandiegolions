@@ -236,6 +236,15 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .ev-meta{align-items:flex-end; flex-wrap:nowrap}
 .ev-meta .ev-cta{white-space:nowrap; margin-bottom:2px}
 @media (max-width:760px){ .event{grid-template-columns:72px minmax(0,1fr)} .event .ev-meta{grid-column:1 / -1; flex-wrap:wrap} }
+/* Mobile event row: arrow on the right, details under the title */
+.ev-arrow{display:none}
+@media (max-width:760px){
+  .event{grid-template-columns:72px minmax(0,1fr) auto !important; row-gap:var(--sp-2)}
+  .event .ev-meta{grid-column:2 / 4 !important; grid-row:2; flex-wrap:nowrap; gap:var(--sp-5); align-items:flex-start}
+  .event .ev-cta{display:none}
+  .ev-arrow{display:flex; grid-column:3; grid-row:1; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--yellow-500); color:var(--charcoal); text-decoration:none; font-weight:800; font-size:1.2rem}
+  .m-stack{display:block}
+}
 </style>
 </head>
 <body>
@@ -251,10 +260,10 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <a href="about.html">About</a>
       <a href="life-members.html">Life Members</a>
       <a href="sponsors.html">Sponsors</a>
-      <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="contact.html">Join the Lions</a>
+      <a class="btn btn-ghost btn-sm nav-shop" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop</a>
+      <a class="btn btn-primary btn-sm" href="contact.html">Contact us</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         <svg class="icon-close" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
@@ -266,8 +275,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
       <a class="menu-link" href="about.html">About</a>
       <a class="menu-link" href="life-members.html">Life Members</a>
       <a class="menu-link" href="sponsors.html">Sponsors</a>
-      <a class="menu-link" href="contact.html">Contact</a>
-      <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+      <a class="btn btn-ghost" href="https://sandiegolionsstore.printful.me/?sort=name" rel="noopener">Shop</a>
+      <a class="btn btn-primary" href="contact.html">Contact us</a>
     </nav>
 </header>
 
@@ -307,7 +316,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="#">Add to calendar</a>
-          <a class="link-cta on-dark" href="contact.html">Join the Lions <span class="arr" aria-hidden="true">→</span></a>
+          <a class="link-cta on-dark" href="contact.html">Reach out <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <!-- NEXT SOCIAL EVENT: swap in the next one after each event. -->
@@ -351,7 +360,8 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         <li class="event" data-type="social">
           <div class="date"><span class="mon">JAN</span><span class="day">23</span></div>
           <div class="ev-main"><span class="tag tag-social">Social</span><h3><a class="ev-link" href="australia-day.html">Australia Day</a></h3></div>
-          <div class="ev-meta"><span><b>Time</b>12 – 4 PM</span><span><b>Where</b>NTC Park, Liberty Station</span><a class="link-cta ev-cta" href="australia-day.html">Details &amp; RSVP <span class="arr" aria-hidden="true">→</span></a></div>
+          <div class="ev-meta"><span><b>Time</b>12 – 4 PM</span><span><b>Where</b>NTC Park,<span class="m-stack"> Liberty Station</span></span><a class="link-cta ev-cta" href="australia-day.html">Details &amp; RSVP <span class="arr" aria-hidden="true">→</span></a></div>
+          <a class="ev-arrow" href="australia-day.html" aria-label="Australia Day details and RSVP">→</a>
         </li>
       </ul>
     </div>
@@ -364,11 +374,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         <h2>No experience <span class="hl">necessary</span></h2>
         <p>When training returns in March/April, come to a Tuesday or Thursday session and we'll teach you the rules and the skills from scratch.</p>
         <div class="cta-row">
-        <a class="btn btn-primary" href="contact.html">Join the Lions</a>
+        <a class="btn btn-primary" href="contact.html">Reach out</a>
         <a class="link-cta on-dark" href="about.html">Learn more <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="media"><img src="images/walkout.jpg" alt="Lions players walking out onto the field"></figure>
+      <figure class="media"><img src="images/training-group.jpg" alt="The Lions squad together after a training session"></figure>
     </div>
   </section>
 </main>

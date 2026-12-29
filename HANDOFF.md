@@ -1,6 +1,6 @@
 # San Diego Lions: how our tech is set up
 
-The one place to look for which club accounts exist, who manages them, how to update the website, and what is still to do. Last updated: December 28, 2026.
+The one place to look for which club accounts exist, who manages them, how to update the website, and what is still to do. Last updated: December 29, 2026.
 
 **Never write passwords, 2FA codes, API keys or personal phone numbers/emails in this file.** Logins live in [the club's shared password manager — to be decided].
 
@@ -52,6 +52,8 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 | Recruitment plan, lifecycle, outreach drafts | Recruitment repo (moves into the `sandiegolions` GitHub org after Australia Day) |
 | Recruit contact details | Lions Recruitment Pool Google Sheet only, never in GitHub |
 | Life members list | "History" Google Sheet, "Life Members" tab. After editing it, ask Claude to "update life members from the sheet". |
+| Club shop (merch) | Printful store, linked from the nav "Shop" button and the Sponsors page |
+| Donations | PayPal donate button, linked from the Sponsors page |
 | Australia Day RSVP form | Separate Netlify page linked from `australia-day.html` (built in the recruitment repo) |
 
 ## Still to do
