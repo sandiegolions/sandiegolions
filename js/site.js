@@ -6,8 +6,30 @@
   if (btn && menu) {
     var iconOpen = btn.querySelector('.icon-open');
     var iconClose = btn.querySelector('.icon-close');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var anim = null;
+    // Slide the menu open and closed instead of snapping
+    var slide = function (open) {
+      if (anim) anim.cancel();
+      if (reduceMotion || !menu.animate) { menu.hidden = !open; return; }
+      menu.hidden = false;
+      var h = menu.scrollHeight;
+      menu.style.overflow = 'hidden';
+      anim = menu.animate(
+        open ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+             : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: open ? 380 : 260, easing: 'cubic-bezier(.22,.8,.3,1)' });
+      if (open) {
+        [].forEach.call(menu.children, function (el, i) {
+          el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 320, delay: 60 + i * 35, easing: 'ease-out', fill: 'backwards' });
+        });
+      }
+      anim.onfinish = function () { menu.style.overflow = ''; anim = null; if (!open) menu.hidden = true; };
+    };
+    var first = true;
     var setMenu = function (open) {
-      menu.hidden = !open;
+      if (first) { menu.hidden = !open; first = false; } else slide(open);
       var h = btn.closest('header'); if (h) h.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -15,7 +37,7 @@
       if (iconClose) iconClose.style.display = open ? '' : 'none';
     };
     setMenu(false);
-    btn.addEventListener('click', function () { setMenu(menu.hidden); });
+    btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 1100) setMenu(false); });
   }

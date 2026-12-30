@@ -214,7 +214,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .div-head .years{margin-top:4px; font-weight:800; letter-spacing:.06em; color:var(--ink)}
 .div-head p{margin-top:8px; color:var(--ink-soft)}
 .page-hero{overflow-x:clip}
-@media (max-width:640px){ .toss img{width:66%} }
+@media (max-width:640px){ .toss img{width:58%} }
 /* Overlapping prints: a big photo with a smaller one dropped over its corner */
 .div-photos{position:relative; padding:4% 0 10%}
 .div-photos .frame:first-child{width:74%; transform:rotate(-2deg); transition:transform .35s ease}
@@ -238,9 +238,9 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .group-fpo{aspect-ratio:4/3 !important; max-width:320px}
 /* Photo toss */
 .toss{position:relative; aspect-ratio:5/4; width:100%}
-.toss img{position:absolute; left:50%; top:50%; width:72%; aspect-ratio:4/3; object-fit:cover; background:var(--frame); padding:10px; border-radius:14px; box-shadow:0 18px 32px -14px rgba(0,0,0,.5); opacity:0; transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(1.35); transition:none}
-.toss img.down{opacity:1; transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)) scale(1); transition:transform .55s cubic-bezier(.2,.9,.3,1.15), opacity .25s ease}
-.toss img.gone{opacity:0; transition:opacity .6s ease}
+.toss img{position:absolute; left:50%; top:50%; width:60%; aspect-ratio:4/3; object-fit:cover; background:var(--frame); padding:10px; border-radius:14px; box-shadow:0 18px 32px -14px rgba(0,0,0,.5); opacity:0; transform:translate(-50%,-50%) translate(var(--sx),var(--sy)) rotate(var(--sr)); transition:none}
+.toss img.down{opacity:1; transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r)); transition:transform .85s cubic-bezier(.16,.84,.3,1), opacity .2s ease}
+.toss img.gone{opacity:0; transition:opacity .3s ease}
 @media (prefers-reduced-motion:reduce){ .toss img{transition:none !important} }
 /* YouTube */
 .yt{margin:0}
@@ -314,7 +314,7 @@ main .cta-row .btn-primary{padding-inline:44px}
         <a class="link-cta" href="schedule.html">See the schedule <span class="arr" aria-hidden="true">→</span></a>
       </div>
       </div>
-      <div class="toss" role="img" aria-label="Lions photos old and new, from games, Nationals and club socials"><img src="images/about/toss-nationals-trophy.jpg" alt="" loading="lazy"><img src="images/marquee/2026-team-photo-white.jpg" alt="" loading="lazy"><img src="images/about/toss-social-tent.jpg" alt="" loading="lazy"><img src="images/about/toss-team-tent.jpg" alt="" loading="lazy"><img src="images/social-cheers.jpg" alt="" loading="lazy"><img src="images/about/toss-formal.jpg" alt="" loading="lazy"><img src="images/marquee/2026-huddle-women.jpg" alt="" loading="lazy"><img src="images/about/toss-park.jpg" alt="" loading="lazy"><img src="images/about/toss-vegas.jpg" alt="" loading="lazy"><img src="images/about/toss-sunset-tent.jpg" alt="" loading="lazy"><img src="images/social-costume.jpg" alt="" loading="lazy"><img src="images/about/toss-night-training.jpg" alt="" loading="lazy"></div>
+      <div class="toss" role="img" aria-label="Lions photos old and new, from games, Nationals and club socials"><img src="images/about/toss-nationals-trophy.jpg" alt="" loading="lazy"><img src="images/marquee/2026-team-photo-white.jpg" alt="" loading="lazy"><img src="images/about/toss-social-tent.jpg" alt="" loading="lazy"><img src="images/about/toss-team-tent.jpg" alt="" loading="lazy"><img src="images/about/toss-formal.jpg" alt="" loading="lazy"><img src="images/marquee/2026-huddle-women.jpg" alt="" loading="lazy"><img src="images/about/toss-park.jpg" alt="" loading="lazy"><img src="images/about/toss-vegas.jpg" alt="" loading="lazy"><img src="images/about/toss-sunset-tent.jpg" alt="" loading="lazy"><img src="images/about/toss-night-training.jpg" alt="" loading="lazy"></div>
     </div>
   </section>
 
@@ -471,22 +471,29 @@ main .cta-row .btn-primary{padding-inline:44px}
       btn.replaceWith(f);
     });
   });
-  // Hero: photos dropped onto the table one at a time, like prints tossed on a table.
+  // Hero: photos slide onto the table one at a time, like prints thrown across it.
+  // Once the table is full, each new photo lands on top of the oldest one, and only then is the covered one taken away.
   var box=document.querySelector('.toss'); if(!box) return;
   var imgs=[].slice.call(box.querySelectorAll('img')); imgs.forEach(function(i){i.loading='eager';});
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var k=0, z=1, KEEP=4, shown=[];
+  var k=0, z=1, KEEP=5, shown=[];
   function rnd(a,b){return a+Math.random()*(b-a);}
+  function place(im,x,y,r){ im.style.setProperty('--x',x+'%'); im.style.setProperty('--y',y+'%'); im.style.setProperty('--r',r+'deg'); im._p=[x,y]; }
   function drop(){
     var im=imgs[k%imgs.length]; k++;
-    im.classList.remove('down','gone');
-    im.style.setProperty('--x',rnd(-14,14)+'%'); im.style.setProperty('--y',rnd(-12,12)+'%'); im.style.setProperty('--r',rnd(-11,11)+'deg');
+    var covered=null, side=(k%2?1:-1), x, y;
+    if(shown.length>=KEEP){ covered=shown.shift(); x=covered._p[0]+rnd(-4,4); y=covered._p[1]+rnd(-4,4); side=x<0?-1:1; }
+    else { x=side*rnd(12,36); y=rnd(-32,32); }
+    im.classList.remove('down','gone'); im.style.transition='none';
+    // start off the table on the side it lands, then slide in
+    im.style.setProperty('--sx',(side*rnd(140,180))+'%'); im.style.setProperty('--sy',(y+rnd(-20,20))+'%'); im.style.setProperty('--sr',(side*rnd(20,35))+'deg');
+    place(im,x,y,rnd(-16,16));
     im.style.zIndex=++z;
-    void im.offsetWidth; im.classList.add('down');
+    void im.offsetWidth; im.style.transition=''; im.classList.add('down');
     shown.push(im);
-    if(shown.length>KEEP){ var old=shown.shift(); old.classList.add('gone'); }
+    if(covered){ setTimeout(function(){ if(shown.indexOf(covered)<0) covered.classList.add('gone'); },900); }
   }
-  if(reduce){ imgs[0].style.setProperty('--x','0%');imgs[0].style.setProperty('--y','0%');imgs[0].style.setProperty('--r','-2deg');imgs[0].classList.add('down'); return; }
+  if(reduce){ place(imgs[0],0,0,-2); imgs[0].classList.add('down'); return; }
   setTimeout(drop,250);
   setInterval(function(){ if(!document.hidden) drop(); },2400);
 })();
