@@ -213,7 +213,17 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .div-head h3{margin-top:8px; font-size:1.6rem}
 .div-head .years{margin-top:4px; font-weight:800; letter-spacing:.06em; color:var(--ink)}
 .div-head p{margin-top:8px; color:var(--ink-soft)}
-.div-photos{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4)}
+.page-hero{overflow-x:clip}
+@media (max-width:640px){ .toss img{width:66%} }
+/* Overlapping prints: a big photo with a smaller one dropped over its corner */
+.div-photos{position:relative; padding:4% 0 10%}
+.div-photos .frame:first-child{width:74%; transform:rotate(-2deg); transition:transform .35s ease}
+.div-photos .frame:nth-child(2){position:absolute; right:0; bottom:0; width:50%; z-index:2; padding:0; background:none; border:0; border-radius:12px; overflow:hidden; transform:rotate(4deg); box-shadow:0 22px 36px -16px rgba(23,17,15,.55); transition:transform .35s ease}
+.div-row:nth-child(even) .div-photos .frame:first-child{margin-left:auto; transform:rotate(2deg)}
+.div-row:nth-child(even) .div-photos .frame:nth-child(2){right:auto; left:0; transform:rotate(-4deg)}
+.div-photos:hover .frame:first-child{transform:rotate(0deg)}
+.div-photos:hover .frame:nth-child(2){transform:rotate(1deg) translateY(-6px)}
+@media (prefers-reduced-motion:reduce){ .div-photos .frame{transition:none} }
 .div-photos .frame{margin:0}
 .div-photos .frame img{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; display:block}
 .div-photos .frame.fpo-box{aspect-ratio:4/3; padding:10px}
