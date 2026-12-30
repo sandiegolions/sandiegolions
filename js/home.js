@@ -370,6 +370,8 @@
     var q = (location.search.match(/[?&]season=([a-z]+)/) || [])[1];
     if (q) PHASES.forEach(function (p, i) { if (p.key === q) cur = i; });
     var p = PHASES[cur];
+    // Off-season: no training, so hide the 'what to bring' list
+    season.classList.toggle('no-bring', p.key === 'off');
     season.querySelectorAll('[data-season]').forEach(function (el) {
       var k = el.getAttribute('data-season');
       if (p[k] != null) { if (k === 'headline') el.innerHTML = p[k]; else el.textContent = p[k]; }

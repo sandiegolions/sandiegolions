@@ -601,6 +601,10 @@ header.site.over .btn-ghost:hover{background:rgba(255,255,255,0.12)}
 main .cta-row .btn-primary{padding-inline:44px}
 @media (max-width:640px){ main .cta-row .btn-primary{padding-inline:26px !important} }
 @media (max-width:380px){ main .cta-row .btn-primary{padding-inline:18px !important} main .cta-row{gap:12px !important} }
+#season.no-bring .state-bring{display:none}
+#season.no-bring .state{grid-template-columns:1fr}
+#season.no-bring .state-main{max-width:640px}
+#season .state-main .cta-row{margin-top:var(--sp-5)}
 </style>
 </head>
 <body>
@@ -854,7 +858,7 @@ main .cta-row .btn-primary{padding-inline:44px}
   </section>
 
   <!-- Where we're at: updates itself by date. Preview a phase with ?season=off, pre, season or nationals. Edit the copy in js/home.js. -->
-  <section class="d-band" id="season">
+  <section class="d-band no-bring" id="season">
     <div class="wrap">
       <div class="d-head"><p class="eyebrow">Where we’re at</p><h2 data-season="headline">We’re in the <span class="hl">off-season</span></h2></div>
       <ol class="phases" aria-label="The Lions year">
