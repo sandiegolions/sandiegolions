@@ -84,7 +84,7 @@ nav.links a:focus-visible{outline:2px solid var(--maroon-600); outline-offset:3p
 .band-head{max-width:640px; margin-bottom:var(--sp-5)}
 .band-head h2{font-size:clamp(1.8rem,3vw,2.5rem)}
 .sponsor-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px,100%),1fr)); gap:var(--sp-4)}
-.sponsor{background:var(--white); border:2px solid var(--charcoal); border-radius:var(--r-card); padding:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-3)}
+.sponsor{background:var(--white); border:0; border-radius:var(--r-card); padding:var(--sp-4); display:flex; flex-direction:column; gap:var(--sp-3)}
 .logo-tile{aspect-ratio:2/1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border:2px solid var(--line); border-radius:12px; text-align:center; padding:var(--sp-3)}
 .logo-tile .ph{font-size:0.66rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft)}
 .logo-tile .nm{font-family:"Anton",sans-serif; text-transform:uppercase; font-size:1.2rem; line-height:1.1; color:var(--ink)}
@@ -184,14 +184,27 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 @keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
 @keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
-.shop-module{background:var(--yellow-500); color:var(--charcoal); margin-bottom:clamp(24px,3vw,40px)}
-main .shop-module .eyebrow{color:var(--maroon-700) !important}
-main .shop-module h2{color:var(--charcoal)}
-main .shop-module h2 .hl{color:var(--maroon-600)}
-.shop-module p{color:var(--charcoal)}
-.shop-module .btn-primary{background:var(--charcoal); border-color:var(--charcoal); color:#FFFFFF}
-.shop-module .btn-primary:hover{background:var(--maroon-700); border-color:var(--maroon-700)}
-.shop-module .media{transform:rotate(-1.4deg)}
+
+/* Mobile: primary and secondary CTAs side by side; no outline on the menu button */
+.menu-btn{border:0 !important}
+@media (max-width:640px){
+  .cta-row{flex-wrap:nowrap !important; gap:14px !important; align-items:center}
+  .cta-row .btn{width:auto !important; flex:0 0 auto; padding-inline:16px}
+  .cta-row .link-cta{white-space:nowrap; flex:0 1 auto}
+  .m-hide{display:none}
+}
+.shop-band{background:var(--charcoal); color:#FFFFFF; padding-block:clamp(56px,7vw,96px); margin-bottom:clamp(40px,5vw,72px)}
+.shop-band .cta-split{display:grid; grid-template-columns:repeat(auto-fit, minmax(min(380px,100%),1fr)); gap:clamp(32px,5vw,56px); align-items:center}
+main .shop-band .eyebrow{color:var(--yellow-500) !important}
+main .shop-band h2{color:#FFFFFF; font-size:clamp(1.8rem,3vw,2.5rem)}
+main .shop-band h2 .hl{color:var(--yellow-500)}
+.shop-band p{color:rgba(255,255,255,0.8)}
+.shop-band .cta-row{margin-top:var(--sp-5)}
+.shop-band .media{transform:rotate(-1.4deg); background:#2A2220}
+.shop-band .media img{aspect-ratio:4/3}
+@media (max-width:640px){
+  header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
+}
 </style>
 </head>
 <body>
@@ -237,12 +250,12 @@ main .shop-module h2 .hl{color:var(--maroon-600)}
         <p class="lead">The Lions are a 501(c)3 organization and appreciate all support from the community!</p>
         <p>Sponsorships and donations fund equipment, field permits, umpires, and general operating costs.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=SPHHPWH7MBX4L" rel="noopener">Donate with PayPal</a>
+          <a class="btn btn-primary" href="https://www.paypal.com/donate/?hosted_button_id=SPHHPWH7MBX4L" rel="noopener">Donate<span class="m-hide"> with PayPal</span></a>
           <a class="link-cta" href="contact.html?interest=sponsor#contact-form">Become a sponsor <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-visual">
-        <figure class="media"><img src="images/sponsors-kit.jpg" alt="Lions players in sponsor-branded white kit"></figure>
+        <figure class="media"><img src="images/sponsors-players-back.jpg" alt="Lions players from behind, sponsor logos on their white jerseys"></figure>
         <div class="support-card mini">
           <span class="card-label">Where your support goes</span>
           <div class="support-grid">
@@ -298,9 +311,9 @@ main .shop-module h2 .hl{color:var(--maroon-600)}
     </div>
   </section>
 
-  <section class="cta-module module shop-module">
+  <section class="shop-band">
     <div class="wrap cta-split">
-      <figure class="media"><img src="images/marquee/2026-team-photo-white.jpg" alt="The Lions squad in club colours"></figure>
+      <figure class="media"><img src="images/shop-merch.jpg" alt="Lions merchandise: coasters, beanies, bucket hats, a laptop sleeve and baby t-shirts"></figure>
       <div>
         <p class="eyebrow">Lions shop</p>
         <h2>Wear the <span class="hl">colours</span></h2>
@@ -320,10 +333,10 @@ main .shop-module h2 .hl{color:var(--maroon-600)}
         <p>Sponsors keep San Diego footy going, from equipment and field permits to getting the team to Nationals. Partner with the Lions and put your brand in front of a club, and a community, that shows up.</p>
         <div class="cta-row">
         <a class="btn btn-primary" href="contact.html?interest=sponsor#contact-form">Become a sponsor</a>
-        <a class="link-cta on-dark" href="https://www.paypal.com/donate/?hosted_button_id=SPHHPWH7MBX4L" rel="noopener">Donate with PayPal <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link-cta on-dark" href="https://www.paypal.com/donate/?hosted_button_id=SPHHPWH7MBX4L" rel="noopener">Donate<span class="m-hide"> with PayPal</span> <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="media"><img src="images/community-bbbs-clinic.jpg" alt="Lions x Big Brothers Big Sisters youth clinic"></figure>
+      <figure class="media"><img src="images/sponsors-tent.jpg" alt="The Lions team tent and sponsor banner at a tournament"></figure>
     </div>
   </section>
 </main>

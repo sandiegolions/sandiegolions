@@ -468,7 +468,6 @@ footer.site{border-top:1px solid rgba(255,255,255,0.12)}
 @media (max-width:760px){
   .hero-v{grid-template-columns:1fr; grid-template-rows:auto auto; height:auto; min-height:0; padding-top:var(--hdr,72px)}
   .hero-v .inner{grid-column:1; grid-row:2; padding:8px 20px 36px}
-  .hero-v p.lead{display:none}
   .hero-v h1 .ln{white-space:normal}
   .hero-v .cta-row{margin-top:var(--sp-4)}
   .hero-media{grid-column:1; grid-row:1; margin-top:0; height:min(108vw,460px)}
@@ -585,6 +584,18 @@ main .d-head p.lead, main .pros p.lead{max-width:440px}
 .social-v .collage{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
 header.site.over .btn-ghost{border-color:#FFFFFF; color:#FFFFFF; background:transparent}
 header.site.over .btn-ghost:hover{background:rgba(255,255,255,0.12)}
+
+/* Mobile: primary and secondary CTAs side by side; no outline on the menu button */
+.menu-btn{border:0 !important}
+@media (max-width:640px){
+  .cta-row{flex-wrap:nowrap !important; gap:14px !important; align-items:center}
+  .cta-row .btn{width:auto !important; flex:0 0 auto; padding-inline:16px}
+  .cta-row .link-cta{white-space:nowrap; flex:0 1 auto}
+  .m-hide{display:none}
+}
+@media (max-width:640px){
+  header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
+}
 </style>
 </head>
 <body>
@@ -830,7 +841,7 @@ header.site.over .btn-ghost:hover{background:rgba(255,255,255,0.12)}
       <div>
         <p>Half the reason people stay is our club events. Australia Day, Pie Day, the Crawfish Boil, the Flip Flop Formal and Grand Final Night, plus much more.</p>
         <div class="cta-row" style="margin-top: 24px">
-          <a class="btn btn-primary" href="schedule.html">See upcoming socials</a>
+          <a class="btn btn-primary" href="schedule.html">See<span class="m-hide"> upcoming</span> socials</a>
           <a class="link-cta on-dark" href="https://www.instagram.com/sandiegolions/" rel="noopener">See more on IG <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -894,7 +905,7 @@ header.site.over .btn-ghost:hover{background:rgba(255,255,255,0.12)}
       <div class="sp-head"><div><p class="eyebrow">Our partners</p><h2>Thanks to our <span class="hl">sponsors</span></h2></div></div>
       <div class="logo-row"><div class="logo-tile">MVA Design &amp; Supply</div><div class="logo-tile">Fast Times</div><div class="logo-tile">Sun Bum</div><div class="logo-tile">Podium Nutrition</div><div class="logo-tile">Destination Concepts</div><div class="logo-tile">Blenders Eyewear</div></div>
       <div class="cta-row spaced">
-        <a class="btn btn-primary" href="sponsors.html">Meet our sponsors</a>
+        <a class="btn btn-primary" href="sponsors.html"><span class="m-hide">Meet </span><span class="m-cap">our</span> sponsors</a>
         <a class="link-cta on-dark" href="contact.html?interest=sponsor#contact-form">Become a sponsor <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>

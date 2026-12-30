@@ -189,6 +189,19 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
   .tl-person h3{font-size:1.15rem}
   .tl-person .nick{font-size:0.9rem; margin-top:2px}
 }
+@media (max-width:760px){ .tl-person .ln{display:block} .tl-person h3{white-space:normal} }
+
+/* Mobile: primary and secondary CTAs side by side; no outline on the menu button */
+.menu-btn{border:0 !important}
+@media (max-width:640px){
+  .cta-row{flex-wrap:nowrap !important; gap:14px !important; align-items:center}
+  .cta-row .btn{width:auto !important; flex:0 0 auto; padding-inline:16px}
+  .cta-row .link-cta{white-space:nowrap; flex:0 1 auto}
+  .m-hide{display:none}
+}
+@media (max-width:640px){
+  header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
+}
 </style>
 </head>
 <body>
@@ -245,7 +258,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2026</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Michael Ross</h3>
+                <h3><span class="fn">Michael</span> <span class="ln">Ross</span></h3>
                 <span class="nick">“Rossi”</span>
               </div>
             </div>
@@ -254,11 +267,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2025</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Aaron Nelson</h3>
+                <h3><span class="fn">Aaron</span> <span class="ln">Nelson</span></h3>
                 <span class="nick">“Azza”</span>
               </div>
               <div class="tl-person">
-                <h3>Jan Bitmead</h3>
+                <h3><span class="fn">Jan</span> <span class="ln">Bitmead</span></h3>
                 <span class="nick" aria-hidden="true">&nbsp;</span>
               </div>
             </div>
@@ -267,11 +280,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2023</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>John Carpenter</h3>
+                <h3><span class="fn">John</span> <span class="ln">Carpenter</span></h3>
                 <span class="nick">“Johnny”</span>
               </div>
               <div class="tl-person">
-                <h3>Jeff Blankman</h3>
+                <h3><span class="fn">Jeff</span> <span class="ln">Blankman</span></h3>
                 <span class="nick">“Jeffo”</span>
               </div>
             </div>
@@ -280,11 +293,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2022</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Michael Russell</h3>
+                <h3><span class="fn">Michael</span> <span class="ln">Russell</span></h3>
                 <span class="nick">“Scuba”</span>
               </div>
               <div class="tl-person">
-                <h3>Anthony Hubner</h3>
+                <h3><span class="fn">Anthony</span> <span class="ln">Hubner</span></h3>
                 <span class="nick">“AJ”</span>
               </div>
             </div>
@@ -293,11 +306,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2021</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Michael Martin</h3>
+                <h3><span class="fn">Michael</span> <span class="ln">Martin</span></h3>
                 <span class="nick">“Mick”</span>
               </div>
               <div class="tl-person">
-                <h3>Cameron Trickey O&#x27;Brien</h3>
+                <h3><span class="fn">Cameron</span> <span class="ln">Trickey O&#x27;Brien</span></h3>
                 <span class="nick">“Cammo”</span>
               </div>
             </div>
@@ -306,11 +319,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2019</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Michael Pekonen</h3>
+                <h3><span class="fn">Michael</span> <span class="ln">Pekonen</span></h3>
                 <span class="nick">“Pokey”</span>
               </div>
               <div class="tl-person">
-                <h3>Simon Schenk</h3>
+                <h3><span class="fn">Simon</span> <span class="ln">Schenk</span></h3>
                 <span class="nick">“Schenka”</span>
               </div>
             </div>
@@ -319,11 +332,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2018</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Justin Valley</h3>
+                <h3><span class="fn">Justin</span> <span class="ln">Valley</span></h3>
                 <span class="nick">“JV”</span>
               </div>
               <div class="tl-person">
-                <h3>James Boyer</h3>
+                <h3><span class="fn">James</span> <span class="ln">Boyer</span></h3>
                 <span class="nick">“Jimbo”</span>
               </div>
             </div>
@@ -332,11 +345,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2017</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Scott Nicholas</h3>
+                <h3><span class="fn">Scott</span> <span class="ln">Nicholas</span></h3>
                 <span class="nick">“Scottie”</span>
               </div>
               <div class="tl-person">
-                <h3>Robert Bitmead</h3>
+                <h3><span class="fn">Robert</span> <span class="ln">Bitmead</span></h3>
                 <span class="nick">“Bobby”</span>
               </div>
             </div>
@@ -345,7 +358,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2014</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Brandon Blankenship</h3>
+                <h3><span class="fn">Brandon</span> <span class="ln">Blankenship</span></h3>
                 <span class="nick">“Brando”</span>
               </div>
             </div>
@@ -354,11 +367,11 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2009</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Brett Ulman</h3>
+                <h3><span class="fn">Brett</span> <span class="ln">Ulman</span></h3>
                 <span class="nick">“Viking”</span>
               </div>
               <div class="tl-person">
-                <h3>Lionel Benoit</h3>
+                <h3><span class="fn">Lionel</span> <span class="ln">Benoit</span></h3>
                 <span class="nick">“Gunny”</span>
               </div>
             </div>
@@ -367,7 +380,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2008</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Brendan Macdonald</h3>
+                <h3><span class="fn">Brendan</span> <span class="ln">Macdonald</span></h3>
                 <span class="nick">“Derf”</span>
               </div>
             </div>
@@ -376,7 +389,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2006</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Paul Koch</h3>
+                <h3><span class="fn">Paul</span> <span class="ln">Koch</span></h3>
                 <span class="nick" aria-hidden="true">&nbsp;</span>
               </div>
             </div>
@@ -385,7 +398,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2005</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Howard Battye</h3>
+                <h3><span class="fn">Howard</span> <span class="ln">Battye</span></h3>
                 <span class="nick">“Bails”</span>
               </div>
             </div>
@@ -394,7 +407,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2004</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Robert Liwanag</h3>
+                <h3><span class="fn">Robert</span> <span class="ln">Liwanag</span></h3>
                 <span class="nick">“Sleepy”</span>
               </div>
             </div>
@@ -403,7 +416,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2003</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Wayne Callis</h3>
+                <h3><span class="fn">Wayne</span> <span class="ln">Callis</span></h3>
                 <span class="nick">“Wayno”</span>
               </div>
             </div>
@@ -412,7 +425,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
             <span class="tl-year">2002</span>
             <div class="tl-people">
               <div class="tl-person">
-                <h3>Bill Dusting</h3>
+                <h3><span class="fn">Bill</span> <span class="ln">Dusting</span></h3>
                 <span class="nick">“Billy”</span>
               </div>
             </div>

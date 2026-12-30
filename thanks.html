@@ -169,6 +169,18 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 @keyframes lineRedraw{0%{background-size:100% 3px; background-position:right bottom}45%{background-size:0 3px; background-position:right bottom}46%{background-size:0 3px; background-position:left bottom}100%{background-size:100% 3px; background-position:left bottom}}
 @keyframes arrNudge{0%,100%{transform:translateX(6px)}50%{transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.btn,.link-cta,.link-cta .arr{animation:none !important; transition:none !important}.btn-primary::after{display:none}}
+
+/* Mobile: primary and secondary CTAs side by side; no outline on the menu button */
+.menu-btn{border:0 !important}
+@media (max-width:640px){
+  .cta-row{flex-wrap:nowrap !important; gap:14px !important; align-items:center}
+  .cta-row .btn{width:auto !important; flex:0 0 auto; padding-inline:16px}
+  .cta-row .link-cta{white-space:nowrap; flex:0 1 auto}
+  .m-hide{display:none}
+}
+@media (max-width:640px){
+  header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
+}
 </style>
 </head>
 <body>

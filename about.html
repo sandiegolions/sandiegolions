@@ -240,6 +240,18 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
 .yt-poster .play{position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px; border-radius:50%; background:var(--yellow-500); color:var(--charcoal); display:flex; align-items:center; justify-content:center; font-size:1.5rem; padding-left:5px; box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .yt figcaption{margin-top:var(--sp-3); font-family:"Anton",sans-serif; font-size:1.5rem; text-transform:uppercase}
 .yt figcaption .vs{color:var(--maroon-600)}
+
+/* Mobile: primary and secondary CTAs side by side; no outline on the menu button */
+.menu-btn{border:0 !important}
+@media (max-width:640px){
+  .cta-row{flex-wrap:nowrap !important; gap:14px !important; align-items:center}
+  .cta-row .btn{width:auto !important; flex:0 0 auto; padding-inline:16px}
+  .cta-row .link-cta{white-space:nowrap; flex:0 1 auto}
+  .m-hide{display:none}
+}
+@media (max-width:640px){
+  header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
+}
 </style>
 </head>
 <body>
@@ -396,7 +408,7 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
         <p>Interested in helping run the Lions? Reach out and introduce yourself.</p>
         <div class="cta-row">
         <a class="btn btn-primary" href="contact.html">Get in touch</a>
-        <a class="link-cta on-dark" href="life-members.html">Meet our life members <span class="arr" aria-hidden="true">→</span></a>
+        <a class="link-cta on-dark" href="life-members.html"><span class="m-hide">Meet our </span>life members <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="media compare" data-compare>
