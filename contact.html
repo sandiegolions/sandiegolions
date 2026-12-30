@@ -196,6 +196,10 @@ main section h2{font-size:clamp(2.2rem,4.4vw,3.4rem) !important; line-height:1}
   header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
 }
 @media (max-width:640px){ main .compare[data-compare]{display:none} }
+/* Primary CTAs a touch bigger so they read as the main action */
+main .cta-row .btn-primary{padding-inline:44px}
+@media (max-width:640px){ main .cta-row .btn-primary{padding-inline:26px !important} }
+@media (max-width:380px){ main .cta-row .btn-primary{padding-inline:18px !important} main .cta-row{gap:12px !important} }
 </style>
 </head>
 <body>

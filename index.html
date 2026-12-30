@@ -596,6 +596,11 @@ header.site.over .btn-ghost:hover{background:rgba(255,255,255,0.12)}
 @media (max-width:640px){
   header.site:not(.over){border-bottom:0 !important; box-shadow:0 4px 16px -6px rgba(23,17,15,0.28)}
 }
+@media (max-width:640px){ header.site .brand img{height:36px} header.site .brand-word{font-size:1.05rem} header.site .nav-row{padding-block:12px; gap:var(--sp-3)} }
+/* Primary CTAs a touch bigger so they read as the main action */
+main .cta-row .btn-primary{padding-inline:44px}
+@media (max-width:640px){ main .cta-row .btn-primary{padding-inline:26px !important} }
+@media (max-width:380px){ main .cta-row .btn-primary{padding-inline:18px !important} main .cta-row{gap:12px !important} }
 </style>
 </head>
 <body>
@@ -905,7 +910,7 @@ header.site.over .btn-ghost:hover{background:rgba(255,255,255,0.12)}
       <div class="sp-head"><div><p class="eyebrow">Our partners</p><h2>Thanks to our <span class="hl">sponsors</span></h2></div></div>
       <div class="logo-row"><div class="logo-tile">MVA Design &amp; Supply</div><div class="logo-tile">Fast Times</div><div class="logo-tile">Sun Bum</div><div class="logo-tile">Podium Nutrition</div><div class="logo-tile">Destination Concepts</div><div class="logo-tile">Blenders Eyewear</div></div>
       <div class="cta-row spaced">
-        <a class="btn btn-primary" href="sponsors.html"><span class="m-hide">Meet </span><span class="m-cap">our</span> sponsors</a>
+        <a class="btn btn-primary" href="sponsors.html"><span class="m-hide">Meet our </span>sponsors</a>
         <a class="link-cta on-dark" href="contact.html?interest=sponsor#contact-form">Become a sponsor <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
