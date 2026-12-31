@@ -1,6 +1,6 @@
 # San Diego Lions: how our tech is set up
 
-The one place to look for which club accounts exist, who manages them, how to update the website, and what is still to do. Last updated: December 29, 2026.
+The one place to look for which club accounts exist, who manages them, how to update the website, and what is still to do. Last updated: December 30, 2026.
 
 **Never write passwords, 2FA codes, API keys or personal phone numbers/emails in this file.** Logins live in [the club's shared password manager — to be decided].
 
@@ -48,7 +48,7 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 |---|---|
 | Website code and this file | GitHub `sandiegolions/sandiegolions` |
 | Brand and design system (colours, fonts, logos, channel guides) | Club Claude Project → Context; source in the recruitment repo `brand/` folder |
-| Website form replies | Google Sheet "Lions website enquiries" (club Google account; not set up yet) |
+| Website form replies | People tab of the Lions Recruitment Pool sheet, plus an email to the club Gmail. Script and setup: `integrations/website-forms/` |
 | Recruitment plan, lifecycle, outreach drafts | Recruitment repo (moves into the `sandiegolions` GitHub org after Australia Day) |
 | Recruit contact details | Lions Recruitment Pool Google Sheet only, never in GitHub |
 | Life members list | "History" Google Sheet, "Life Members" tab. After editing it, ask Claude to "update life members from the sheet". |
@@ -60,8 +60,9 @@ Nothing goes live until someone approves the preview. Claude never pushes straig
 
 **Before switching the domain** (after the board finalizes the site content):
 
-- [ ] Set up the "Lions website enquiries" sheet and Apps Script receiver in the club Google account.
-- [ ] Switch both website forms (Contact page and homepage "Reach out") off Netlify Forms to that receiver, and test on the test address.
+- [x] Switch both website forms (Contact page and homepage "Reach out") off Netlify Forms to a Google Apps Script receiver (`integrations/website-forms/`).
+- [x] Deploy that script from the club Google account and put its URL in `js/forms.js`.
+- [ ] Submit a test from each form on the test address, check the People tab row and alert email, then delete the test row.
 - [ ] Check the domain's DNS and email settings on Squarespace.
 - [ ] Add sandiegolions.com as a custom domain in Cloudflare and update DNS.
 - [ ] Once the site loads on sandiegolions.com, cancel the Squarespace website plan (keep the domain registration).
