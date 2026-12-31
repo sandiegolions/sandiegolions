@@ -5,11 +5,32 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzKgyJeTvFOLcDw7HcREuFNFu4_xC529hI65JqEyasFqnOeW28dylka1Ubyhrljfj-_Yg/exec';
   var CLUB_EMAIL = 'SanDiegoLionsAFC@gmail.com';
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Swap one panel for another inside the same card: fade the old one out, ease the card
+  // to its new height, then fade the new one in.
+  function swap(from, to, done) {
+    var card = from.parentNode;
+    if (reduceMotion || !card.animate) { from.hidden = true; to.hidden = false; done && done(); return; }
+    var h0 = card.offsetHeight;
+    from.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }], { duration: 180, easing: 'ease-in' })
+      .onfinish = function () {
+        from.hidden = true; to.hidden = false;
+        var h1 = card.offsetHeight;
+        card.style.overflow = 'hidden';
+        card.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 380, easing: 'cubic-bezier(.22,.8,.3,1)' })
+          .onfinish = function () { card.style.overflow = ''; };
+        to.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 120, easing: 'ease-out', fill: 'backwards' });
+        done && done();
+      };
+  }
+
   document.querySelectorAll('form[data-lions-form]').forEach(function (form) {
     var again = form.parentNode.querySelector('[data-send-another]');
-    if (again) again.addEventListener('click', function () {
-      again.closest('.sent').hidden = true; form.hidden = false;
-      var first = form.querySelector('input:not([type=hidden]):not([name=bot-field])'); if (first) first.focus();
+    if (again) again.addEventListener('click', function (e) {
+      e.preventDefault();
+      swap(again.closest('.sent'), form, function () {
+        var first = form.querySelector('input:not([type=hidden]):not([name=bot-field])'); if (first) first.focus({ preventScroll: true });
+      });
     });
     var btn = form.querySelector('[type="submit"]');
     var label = btn ? btn.textContent : '';
@@ -36,7 +57,7 @@
           var sent = form.hasAttribute('data-inline-thanks') && form.parentNode.querySelector('.sent');
           if (!sent) { location.href = 'thanks.html'; return; }
           // Stay on this page: swap the form for a thank-you message
-          form.reset(); form.hidden = true; sent.hidden = false; sent.focus();
+          swap(form, sent, function () { form.reset(); sent.focus(); });
           if (btn) { btn.disabled = false; btn.textContent = label; }
         })
         .catch(function () { fail('Sorry, that didn’t send.'); });

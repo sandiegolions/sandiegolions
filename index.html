@@ -613,10 +613,10 @@ main .cta-row .btn-primary{padding-inline:44px}
 #join .sent:focus{outline:none}
 #join .sent h3{font-size:2rem; color:var(--ink)}
 #join .sent p:not(.eyebrow){color:var(--ink-soft)}
-#join .sent .cta-row{margin-top:var(--sp-3); flex-wrap:wrap !important; row-gap:16px !important}
+#join .sent .cta-row{display:flex; align-items:center; margin-top:var(--sp-3); flex-wrap:wrap !important; gap:16px 24px !important}
+main #join .sent .cta-row .btn-primary{padding-inline:28px !important}
 #join .sent{min-width:0}
 main #join .sent .link-cta{color:var(--maroon-600) !important}
-button.link-cta{background:none; border:0; border-bottom:3px solid var(--yellow-500); padding:0 0 3px; font-family:inherit; font-weight:800; font-size:0.85rem; letter-spacing:0.05em; text-transform:uppercase; cursor:pointer}
 #join form[hidden]{display:none !important}
 main #join .sent .eyebrow{color:var(--maroon-600) !important}
 main #join .sent .btn-primary{color:var(--charcoal) !important}
@@ -923,8 +923,8 @@ main #join .sent .btn-primary{color:var(--charcoal) !important}
         <div class="sent" hidden tabindex="-1" role="status">
           <p class="eyebrow">Message sent</p>
           <h3>Thanks for reaching out.</h3>
-          <p>We're looking forward to hearing from you! Someone from the club will get back to you within a few days.</p>
-          <div class="cta-row"><a class="btn btn-primary" href="schedule.html">See the schedule</a><button class="link-cta" type="button" data-send-another>Send another message <span class="arr" aria-hidden="true">→</span></button></div>
+          <p>Someone from the Lions will be in touch over the next few days. In the meantime, check out our upcoming games and social events. Speak soon!</p>
+          <div class="cta-row"><a class="btn btn-primary" href="schedule.html">See the schedule</a><a class="link-cta" href="#join" data-send-another>Send another message <span class="arr" aria-hidden="true">→</span></a></div>
         </div>
       </div>
     </div>
