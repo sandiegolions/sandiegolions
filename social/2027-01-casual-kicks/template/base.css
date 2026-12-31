@@ -1,0 +1,16 @@
+@font-face{font-family:WS;src:url(fonts/work-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:WS;src:url(fonts/work-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:WS;src:url(fonts/work-sans-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:PM;src:url(fonts/permanent-marker-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;font-family:WS,sans-serif;position:relative;overflow:hidden}
+.wm{display:flex;align-items:center;gap:16px;font-family:Anton;font-size:40px;text-transform:uppercase}
+.wm img{height:80px}
+.tag{background:#F7BC3C;color:#17110F;font-family:Anton;font-size:34px;padding:12px 24px;text-transform:uppercase}
+.eyebrow{font-weight:800;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
+h1{font-family:Anton;font-weight:400;text-transform:uppercase;line-height:.98}
+.lab{font-weight:800;font-size:21px;letter-spacing:.16em;text-transform:uppercase;color:#F7BC3C;margin-bottom:10px}
+.val{font-family:Anton;font-size:44px;line-height:1.02;text-transform:uppercase;color:#fff}
+.val small{display:block;font-family:WS;font-weight:500;font-size:21px;text-transform:none;color:#EEDBE1;margin-top:6px}
+.card{background:#17110F;border-radius:36px;display:flex;align-items:flex-start;padding:40px 48px}
+.cell{flex:1;padding:0 24px;border-left:3px solid rgba(247,188,60,.35)}.cell:first-child{border-left:0;padding-left:0}
