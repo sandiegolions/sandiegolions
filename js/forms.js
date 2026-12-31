@@ -6,6 +6,11 @@
   var CLUB_EMAIL = 'SanDiegoLionsAFC@gmail.com';
 
   document.querySelectorAll('form[data-lions-form]').forEach(function (form) {
+    var again = form.parentNode.querySelector('[data-send-another]');
+    if (again) again.addEventListener('click', function () {
+      again.closest('.sent').hidden = true; form.hidden = false;
+      var first = form.querySelector('input:not([type=hidden]):not([name=bot-field])'); if (first) first.focus();
+    });
     var btn = form.querySelector('[type="submit"]');
     var label = btn ? btn.textContent : '';
     var msg = document.createElement('p');
@@ -27,7 +32,13 @@
       data.append('page', location.pathname);
       // no-cors: Apps Script doesn't send CORS headers. The request still arrives; we just can't read the reply.
       fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
-        .then(function () { location.href = 'thanks.html'; })
+        .then(function () {
+          var sent = form.hasAttribute('data-inline-thanks') && form.parentNode.querySelector('.sent');
+          if (!sent) { location.href = 'thanks.html'; return; }
+          // Stay on this page: swap the form for a thank-you message
+          form.reset(); form.hidden = true; sent.hidden = false; sent.focus();
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+        })
         .catch(function () { fail('Sorry, that didn’t send.'); });
     });
   });
