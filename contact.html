@@ -203,6 +203,10 @@ main .cta-row .btn-primary{padding-inline:44px}
 .form-error{margin-top:12px; font-size:0.95rem; color:#B3261E}
 .on-dark .form-error, .join-x .form-error{color:#FFB4AB}
 .form-error a{color:inherit}
+.sent[hidden], [data-form-panel][hidden]{display:none !important}
+.sent:focus{outline:none}
+.sent .cta-row{display:flex; flex-wrap:wrap !important; align-items:center; gap:16px 24px !important; margin-top:var(--sp-3)}
+main .sent .cta-row .btn-primary{padding-inline:28px !important}
 </style>
 </head>
 <body>
@@ -265,8 +269,9 @@ main .cta-row .btn-primary{padding-inline:44px}
     <div class="wrap contact-grid">
       <div class="form-card">
         
+          <div data-form-panel>
           <h2>Please complete <span class="hl">the form below</span></h2>
-          <form id="contact-form" name="contact" method="POST" action="/thanks.html" data-lions-form>
+          <form id="contact-form" name="contact" method="POST" action="/thanks.html" data-lions-form data-inline-thanks>
             <input type="hidden" name="form-name" value="contact">
             <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
             <div class="field">
@@ -301,8 +306,13 @@ main .cta-row .btn-primary{padding-inline:44px}
               <p>We're looking forward to hearing from you!</p>
             </div>
           </form>
-        
-        
+          </div>
+          <div class="sent" hidden tabindex="-1" role="status">
+            <p class="eyebrow">Message sent</p>
+            <h3>Thanks for reaching out.</h3>
+            <p>Someone from the Lions will be in touch over the next few days. In the meantime, check out our upcoming games and social events. Speak soon!</p>
+            <div class="cta-row"><a class="btn btn-primary" href="schedule.html">See the schedule</a><a class="link-cta" href="#contact-form" data-send-another>Send another message <span class="arr" aria-hidden="true">→</span></a></div>
+          </div>
       </div>
 
       <aside class="info-card">

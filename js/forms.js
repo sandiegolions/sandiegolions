@@ -25,10 +25,12 @@
   }
 
   document.querySelectorAll('form[data-lions-form]').forEach(function (form) {
-    var again = form.parentNode.querySelector('[data-send-another]');
+    // The block that gets swapped out: the form, or a wrapper holding its heading too
+    var panel = form.closest('[data-form-panel]') || form;
+    var again = panel.parentNode.querySelector('[data-send-another]');
     if (again) again.addEventListener('click', function (e) {
       e.preventDefault();
-      swap(again.closest('.sent'), form, function () {
+      swap(again.closest('.sent'), panel, function () {
         var first = form.querySelector('input:not([type=hidden]):not([name=bot-field])'); if (first) first.focus({ preventScroll: true });
       });
     });
@@ -54,10 +56,10 @@
       // no-cors: Apps Script doesn't send CORS headers. The request still arrives; we just can't read the reply.
       fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data })
         .then(function () {
-          var sent = form.hasAttribute('data-inline-thanks') && form.parentNode.querySelector('.sent');
+          var sent = form.hasAttribute('data-inline-thanks') && panel.parentNode.querySelector('.sent');
           if (!sent) { location.href = 'thanks.html'; return; }
           // Stay on this page: swap the form for a thank-you message
-          swap(form, sent, function () { form.reset(); sent.focus(); });
+          swap(panel, sent, function () { form.reset(); sent.focus(); });
           if (btn) { btn.disabled = false; btn.textContent = label; }
         })
         .catch(function () { fail('Sorry, that didn’t send.'); });
