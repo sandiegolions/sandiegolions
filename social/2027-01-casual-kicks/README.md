@@ -2,7 +2,7 @@
 
 Casual Kicks run every Saturday, 10 AM – noon, at Bonita Cove (Mission Bay), from Sat Jan 9 through March. **No kicks on Sat Jan 23** (Australia Day).
 
-The board schedules these posts in Meta Business Suite. Toast handles the email and checks the posts before they're scheduled.
+The board schedules these posts in Meta Business Suite and tells Toast when they're all scheduled. Toast handles the email and checks the scheduled posts afterwards.
 
 ## Schedule
 
@@ -48,10 +48,9 @@ Use the same caption on Facebook and Instagram:
 
 ## Rules
 
-- Nothing gets scheduled until Toast has seen the draft and said OK.
 - Never click "Share now" or "Publish" unless you mean it to go live immediately.
 - Headlines have no full stop. Times are written `10 AM – noon` or `10 AM – 12 PM`.
-- After scheduling, tick the item off in the "San Diego Lions Outreach" tracker or tell Toast.
+- When everything's scheduled, tell Toast so he can check it.
 
 ## Template (for Feb and Mar Stories)
 
